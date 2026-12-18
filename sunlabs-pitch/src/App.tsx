@@ -6,27 +6,26 @@ import { AidaSlide, AskSlide, FindingsSlide, FlawsSlide, FourPsSlide, Interviews
 type SlideDef = {
   title: string;
   section: string;
-  notes: string;
   View: () => ReactNode;
 };
 
 const slides: SlideDef[] = [
-  { title: "SUNLABS", section: "intro", View: TitleSlide, notes: "Hi investors. I'm pitching SUNLABS: solar-powered outdoor products. Everything you'll see is backed by my survey, six interviews and secondary research." },
-  { title: "The problem", section: "part 1", View: ProblemSlide, notes: "Many Ontario Parks campsites have no electrical service, and some are generator-free. Drag the slider: by day three the phone is dead. Toggle gas vs Lumon." },
-  { title: "Business concept", section: "part 1", View: LineupSlide, notes: "Lumon: portable solar generator. Flora: solar umbrella with the battery in its base. Toggle Deployed / Packed. Corea stays in development." },
-  { title: "Launch plan", section: "part 1", View: FeasibilitySlide, notes: "Kickstarter only collects pledges if we hit the goal, so a student can launch without buying stock first. First 100 backers get $249." },
-  { title: "Customers", section: "part 2", View: CustomerSlide, notes: "Four segmentation categories, each backed by Statistics Canada, KOA or market reports." },
-  { title: "Competitors", section: "part 2", View: CompetitionSlide, notes: "Direct: EcoFlow, from $998. Indirect: Home Depot portable generators. We're cheaper than EcoFlow and cleaner than gas." },
-  { title: "Research plan", section: "part 3", View: ResearchPlanSlide, notes: "Four research questions, one per P. Two methods: interviews and surveys, each with 2 pros and 2 cons." },
-  { title: "Interviews", section: "part 4", View: InterviewsSlide, notes: "Six interviews. Click a person to read their answers, click a row to focus one question across the conversation." },
-  { title: "Survey findings", section: "part 5", View: FindingsSlide, notes: "Click through each question. Filter by age to show that most respondents were under 18." },
-  { title: "Voice of customer", section: "part 5", View: VoicesSlide, notes: "The open-ended question. 5 of 9 answers mention reviews, which shapes our promotion plan." },
-  { title: "Findings & fixes", section: "part 5", View: FlawsSlide, notes: "Each P: the finding, whether it supports or reveals a flaw, and the concrete fix. Right side: the fixes already applied." },
-  { title: "4 Ps", section: "part 5", View: FourPsSlide, notes: "Product, Place and Promotion, each tied back to a finding and a source." },
-  { title: "Price", section: "part 5", View: PriceSlide, notes: "$300 regular, $249 for the first 100 backers. Penetration pricing short-term, value-based long-term. Use the profit calculator." },
-  { title: "Sample ad", section: "part 5", View: AidaSlide, notes: "Build the ad step by step: Attention, Interest, Desire, Action." },
-  { title: "The ask", section: "close", View: AskSlide, notes: "We're asking for $15,000 to test a smaller Lumon, get honest reviews and fund the first run. Thank you." },
-  { title: "Sources", section: "appendix", View: SourcesSlide, notes: "Full APA source list, filterable by primary and secondary." },
+  { title: "SUNLABS", section: "intro", View: TitleSlide },
+  { title: "The problem", section: "part 1", View: ProblemSlide },
+  { title: "Business concept", section: "part 1", View: LineupSlide },
+  { title: "Launch plan", section: "part 1", View: FeasibilitySlide },
+  { title: "Customers", section: "part 2", View: CustomerSlide },
+  { title: "Competitors", section: "part 2", View: CompetitionSlide },
+  { title: "Research plan", section: "part 3", View: ResearchPlanSlide },
+  { title: "Interviews", section: "part 4", View: InterviewsSlide },
+  { title: "Survey findings", section: "part 5", View: FindingsSlide },
+  { title: "Voice of customer", section: "part 5", View: VoicesSlide },
+  { title: "Findings & fixes", section: "part 5", View: FlawsSlide },
+  { title: "4 Ps", section: "part 5", View: FourPsSlide },
+  { title: "Price", section: "part 5", View: PriceSlide },
+  { title: "Sample ad", section: "part 5", View: AidaSlide },
+  { title: "The ask", section: "close", View: AskSlide },
+  { title: "Sources", section: "appendix", View: SourcesSlide },
 ];
 
 function readHash(): number {
@@ -42,7 +41,6 @@ export default function App(): ReactNode {
   const touchX = useRef<number | null>(null);
   const [index, setIndex] = useState<number>(readHash);
   const [grid, setGrid] = useState<boolean>(false);
-  const [notes, setNotes] = useState<boolean>(false);
 
   const go = useCallback(function (to: number): void {
     setIndex(Math.max(0, Math.min(slides.length - 1, to)));
@@ -77,8 +75,6 @@ export default function App(): ReactNode {
         go(slides.length - 1);
       } else if (k === "g" || (k === "escape" && grid)) {
         setGrid(function (v: boolean): boolean { return k === "escape" ? false : !v; });
-      } else if (k === "n") {
-        setNotes(function (v: boolean): boolean { return !v; });
       } else if (k === "f") {
         if (document.fullscreenElement === null) {
           void document.documentElement.requestFullscreen();
@@ -125,7 +121,6 @@ export default function App(): ReactNode {
           <span className="text-fg">{s.title.toLowerCase()}</span>
         </div>
         <div className="flex items-center gap-4 text-dim">
-          <button onClick={function (): void { setNotes(!notes); }} className={notes ? "text-sun" : "transition-colors hover:text-fg"}>notes</button>
           <button onClick={function (): void { setGrid(true); }} className="transition-colors hover:text-fg">grid</button>
           <span className="tabular-nums text-muted">{pad(index + 1)}<span className="text-dim">/{pad(slides.length)}</span></span>
         </div>
@@ -155,12 +150,6 @@ export default function App(): ReactNode {
           </div>
         </main>
       </div>
-
-      {notes && (
-        <div className="relative z-10 border-t border-line bg-ink-900/95 px-6 py-3 font-mono text-xs leading-relaxed text-muted backdrop-blur">
-          <span className="text-sun">speaker notes › </span>{s.notes}
-        </div>
-      )}
 
       <footer className="relative z-10 flex items-center gap-6 px-6 py-4 font-mono text-xs">
         <button

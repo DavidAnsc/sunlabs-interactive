@@ -38,7 +38,6 @@ export function TitleSlide(): ReactNode {
         <div className="flex flex-wrap gap-2">
           <Tag tone="sun">→ / space to advance</Tag>
           <Tag>G grid</Tag>
-          <Tag>N notes</Tag>
           <Tag>F fullscreen</Tag>
         </div>
       </div>
@@ -456,7 +455,7 @@ export function CompetitionSlide(): ReactNode {
     },
   ];
   return (
-    <div className="flex min-h-full flex-col justify-center gap-8">
+    <div className="flex min-h-full min-w-0 flex-col justify-center gap-8">
       <div className="flex flex-col gap-4">
         <Kicker index="05">part 2 · competitor scan</Kicker>
         <Title>Cleaner than gas.<br />A third of EcoFlow.</Title>

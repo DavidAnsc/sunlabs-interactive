@@ -18,7 +18,7 @@ npx tsc -b       # type-check only
 
 ## Structure
 
-- `src/App.tsx`: deck engine. Holds the `slides` array (title, section, speaker notes, component), keyboard nav (←/→/space, Home/End, G grid, N notes, F fullscreen), swipe, `#/n` hash routing, progress bar.
+- `src/App.tsx`: deck engine. Holds the `slides` array (title, section, component), keyboard nav (←/→/space, Home/End, G grid, F fullscreen), swipe, `#/n` hash routing, progress bar.
 - `src/slides/intro.tsx`: title, problem, business concept, launch plan (Kickstarter calculator), customers, competitors.
 - `src/slides/research.tsx`: research plan, interviews, survey explorer, voice of customer, findings & fixes, 4 Ps, price (profit calculator), AIDA ad, the ask, sources.
 - `src/ui.tsx`: shared primitives (`Panel`, `Kicker`, `Title`, `Tag`, `Segmented`, `Slider`, `BarChart`, `Typewriter`, `Cite`, `Src`, `useCountUp`, `money`).

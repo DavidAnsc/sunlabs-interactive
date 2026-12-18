@@ -102,7 +102,7 @@ export function BarChart(props: {
         const isTop: boolean = d.count === max && d.count > 0;
         return (
           <div key={d.option} className="group grid grid-cols-[9rem_1fr_4.5rem] items-center gap-3 font-mono text-xs">
-            <span className="truncate text-muted group-hover:text-fg">{d.option}</span>
+            <span className="leading-tight text-muted group-hover:text-fg">{d.option}</span>
             <div className="relative h-6 overflow-hidden rounded-sm bg-ink-800">
               <div
                 className={`h-full transition-[width] duration-700 ease-out ${isTop ? "bg-sun" : "bg-sage/60"}`}
