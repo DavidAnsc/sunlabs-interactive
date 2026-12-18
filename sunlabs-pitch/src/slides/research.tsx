@@ -500,13 +500,13 @@ export function PriceSlide(): ReactNode {
   );
 }
 
-type AidaStep = { k: string; label: string; text: string };
+type AidaStep = { k: string; label: string; text: string; link?: string };
 
 const aida: AidaStep[] = [
   { k: "A", label: "Attention", text: "Planning a trip away from the outlet?" },
   { k: "I", label: "Interest", text: "Meet Lumon, a portable solar generator concept with a retractable solar array." },
   { k: "D", label: "Desire", text: "Designed to bring power for your everyday devices along on your next outdoor trip." },
-  { k: "A", label: "Action", text: "Explore the concept at sunlabs-psi.vercel.app" },
+  { k: "A", label: "Action", text: "Explore the concept", link: "sunlabs-psi.vercel.app" },
 ];
 
 export function AidaSlide(): ReactNode {
@@ -528,24 +528,39 @@ export function AidaSlide(): ReactNode {
         </div>
       </div>
       <div className="flex items-center justify-center">
-        <div className="relative aspect-[9/16] w-72 overflow-hidden rounded-[2rem] border border-line bg-moss p-1.5 shadow-2xl shadow-black/60">
-          <div className="relative flex h-full flex-col overflow-hidden rounded-[1.6rem] bg-[radial-gradient(circle_at_50%_25%,#2c362f,#101512_65%)]">
-            <img src={`${SITE_URL}/assets/lumon-open.png`} alt="Lumon" className="min-h-0 w-full flex-1 object-contain px-6 pt-8 drop-shadow-[0_16px_24px_#000000aa]" />
-            <div className="flex shrink-0 flex-col gap-3 p-5">
-              {aida.slice(0, step + 1).map(function (a: AidaStep, i: number): ReactNode {
-                return (
-                  <p
-                    key={a.label}
-                    className={`${i === 0 ? "font-display text-2xl font-semibold text-fg" : i === 3 ? "mt-auto rounded-full bg-sun py-2 text-center font-display text-xs font-medium text-ink-950" : "text-sm text-muted"}`}
-                  >
-                    {a.text}
-                  </p>
-                );
-              })}
-            </div>
-            <div className="absolute left-4 top-3 font-display text-xs font-semibold tracking-[0.2em] text-sun">SUNLABS</div>
+        <Panel label="sample ad · lumon social post" className="w-full max-w-md overflow-hidden">
+          <div className="relative flex h-60 items-center justify-center border-b border-line bg-[radial-gradient(circle_at_50%_45%,#2c362f,#121813_70%)] md:[@media(max-height:920px)]:h-44">
+            <img src={`${SITE_URL}/assets/lumon-open.png`} alt="Lumon" className="max-h-full object-contain p-5 drop-shadow-[0_20px_30px_#000000aa]" />
+            <span className="absolute left-3 top-2 font-display text-[11px] font-semibold tracking-[0.2em] text-sun">SUNLABS</span>
+            <span className="absolute right-3 top-2"><Tag tone="sun">sample ad</Tag></span>
           </div>
-        </div>
+          <div className="flex flex-col gap-3 p-5">
+            {aida.map(function (a: AidaStep, i: number): ReactNode {
+              const shown: string = i <= step ? "opacity-100 translate-y-0" : "pointer-events-none opacity-0 translate-y-1";
+              return (
+                <div key={a.label} className={`grid grid-cols-[1rem_1fr] items-baseline gap-3 transition-all duration-300 ${shown}`}>
+                  <span className="font-mono text-[11px] text-dim">{a.k}</span>
+                  {a.link !== undefined ? (
+                    <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-2">
+                      <a
+                        href={SITE_URL}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="group inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-sun px-4 py-2.5 font-mono text-sm font-medium text-ink-950 transition-colors hover:bg-cream"
+                      >
+                        {a.text}
+                        <span className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                      </a>
+                      <span className="font-mono text-xs text-dim">{a.link}</span>
+                    </div>
+                  ) : (
+                    <p className={i === 0 ? "font-display text-2xl font-semibold leading-tight tracking-tight text-fg" : "text-sm leading-relaxed text-muted"}>{a.text}</p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </Panel>
       </div>
     </div>
   );
