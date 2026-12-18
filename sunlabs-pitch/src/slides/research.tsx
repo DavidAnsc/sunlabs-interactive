@@ -259,25 +259,25 @@ type Flaw = { p: string; finding: string; verdict: string; fix: string };
 const flaws: Flaw[] = [
   {
     p: "Product",
-    finding: "7/10 chose a SUNLABS product: 3 Flora, 2 Lumon, 2 Corea, 3 none. Only 2/10 rated Lumon's portability 4–5.",
+    finding: "16/19 chose a SUNLABS product: 6 Flora, 5 Lumon, 5 Corea, 3 none. Only 7/19 rated Lumon's portability 4–5.",
     verdict: "Some interest in the lineup, but a Lumon-first launch isn't supported by a clear preference. Size and portability are concerns.",
     fix: "Test a smaller, lighter Lumon prototype with adult campers. Compare Lumon and Flora demand before committing to the first production run.",
   },
   {
     p: "Price",
-    finding: "5/10 selected under $250; 4 selected $250–349 and 1 selected $450+.",
-    verdict: "The $300 price is uncertain: the middle range straddles $300, so it doesn't prove four people would pay $300.",
+    finding: "10/19 selected under $250; 8 selected $250–349 and 1 selected $450+.",
+    verdict: "The $300 price is uncertain: the middle range straddles $300, so it doesn't prove eight people would pay $300.",
     fix: "Run a follow-up exact-price question at $300 and test a lower-cost variant. Check real production and fulfillment costs before setting the launch price.",
   },
   {
     p: "Place",
-    finding: "Amazon 4/10; Canadian Tire / Home Depot 3/10; SUNLABS website 2/10; outdoor store 1/10; Kickstarter 0/10.",
-    verdict: "8/10 prefer indirect retail or marketplace channels. The Kickstarter launch has no first-choice support.",
+    finding: "Canadian Tire / Home Depot 6/19; Amazon 5/19; SUNLABS website 4/19; outdoor store 3/19; Kickstarter 1/19.",
+    verdict: "14/19 prefer indirect retail or marketplace channels. The Kickstarter launch has only 1/19 first-choice support.",
     fix: "Test direct website intent and look into selective distribution through Amazon and compatible retailers. Validate crowdfunding separately before launch.",
   },
   {
     p: "Promotion",
-    finding: "4/10 discover gear on YouTube, 3 on Instagram/TikTok, 2 from store displays, 1 from friends or family. 5 of 9 text answers mention reviews.",
+    finding: "6/19 discover gear on YouTube, 5 on Instagram/TikTok, 4 from friends or family, 4 from store displays. 7 of 18 text answers mention reviews.",
     verdict: "Video reviews and social media have support, but a new brand lacks independent reputation and proven reliability.",
     fix: "Seek honest review coverage with test units, post product demos, and publish clear specs, verified test results, return and warranty terms, and certifications when available.",
   },
@@ -345,7 +345,7 @@ const fourPs: PEntry[] = [
     p: "Product",
     headline: "Lumon and Flora first. Corea when demand is proven.",
     points: [
-      ["feedback", <>Only 2/10 rated Lumon's portability 4–5 and 5 of 6 interviewees wanted smaller and lighter, so we test a smaller Lumon and publish its weight and battery capacity <Src id="responses" /></>],
+      ["feedback", <>Only 7/19 rated Lumon's portability 4–5 and 5 of 6 interviewees wanted smaller and lighter, so we test a smaller Lumon and publish its weight and battery capacity <Src id="responses" /></>],
       ["brand", "SUNLABS · \"The sunny side of power\" · Lumon: \"Take the sun with you\". One modern, frontier look across web, social, products and packaging"],
       ["materials", <>Brushed aluminium in a planned unibody design, the method Apple uses for thinner, more durable laptops <Src id="apple" /></>],
       ["packaging", "Plain, sturdy carton with cushioning. Lumon kit: generator, USB-C cable, transport sleeve, field guide"],
@@ -361,7 +361,7 @@ const fourPs: PEntry[] = [
       ["stage 1", <>Direct channel: the SUNLABS website leads to a Kickstarter campaign to pre-order <Src id="ksWhat" /></>],
       ["stage 2", "Integrated distribution: customers order on our website and SUNLABS delivers to them"],
       ["stage 3", "Selective distribution through a few outdoor and camping retailers and Amazon (an indirect channel)"],
-      ["evidence", <>Amazon was the top survey choice (4/10), and all 6 interviewees named Canadian Tire <Src id="interviews" /></>],
+      ["evidence", <>Canadian Tire / Home Depot was the top survey choice (6/19), followed by Amazon (5/19), and all 6 interviewees named Canadian Tire <Src id="interviews" /></>],
     ],
     terms: ["direct channel", "integrated distribution", "selective distribution", "indirect channel"],
   },
@@ -449,7 +449,7 @@ export function PriceSlide(): ReactNode {
           <div className="rounded-md border border-sun-dim bg-ink-900 p-4 md:[@media(max-height:920px)]:p-3">
             <span className="font-mono text-[11px] text-dim">short-term launch</span>
             <p className="font-display text-xl text-sun">Penetration pricing</p>
-            <p className="mt-1 text-xs leading-relaxed text-muted md:[@media(max-height:920px)]:leading-normal">First 100 Kickstarter backers pay $249, just under the $250 point half the survey chose. Goal: attract customers away from EcoFlow fast.</p>
+            <p className="mt-1 text-xs leading-relaxed text-muted md:[@media(max-height:920px)]:leading-normal">First 100 Kickstarter backers pay $249, just under the $250 point 10 of 19 respondents chose. Goal: attract customers away from EcoFlow fast.</p>
           </div>
           <div className="rounded-md border border-line bg-ink-900 p-4 md:[@media(max-height:920px)]:p-3">
             <span className="font-mono text-[11px] text-dim">long-term</span>
@@ -457,15 +457,15 @@ export function PriceSlide(): ReactNode {
             <p className="mt-1 text-xs leading-relaxed text-muted md:[@media(max-height:920px)]:leading-normal">Regular $300, well below EcoFlow: low price is our advantage. Goals shift to covering costs and maximizing profit, reviewed yearly.</p>
           </div>
         </div>
-        <Panel label="% of 10 respondents willing to pay · click a bar" purpose="Who still buys at each price?" className="p-4 md:[@media(max-height:920px)]:p-3">
+        <Panel label={`% of ${responses.length} respondents willing to pay · click a bar`} purpose="Who still buys at each price?" className="p-4 md:[@media(max-height:920px)]:p-3">
           <div className="flex h-28 items-end gap-2 md:[@media(max-height:920px)]:h-[88px]">
             {curve.map(function (c: number): ReactNode {
               const w: number = responses.filter(function (r: SurveyResponse): boolean { return priceCeiling[r.maxPrice] >= c; }).length;
               const on: boolean = Math.abs(c - price) < 25;
               return (
                 <button key={c} onClick={function (): void { setPrice(c); }} className="group flex flex-1 flex-col items-center gap-1">
-                  <span className={`font-mono text-[10px] ${on ? "text-sun" : "text-dim"}`}>{w * 10}%</span>
-                  <div className={`w-full rounded-t-sm transition-all ${on ? "bg-sun" : "bg-sage/30 group-hover:bg-sage/60"}`} style={{ height: `${w * 5}px` }} />
+                  <span className={`font-mono text-[10px] ${on ? "text-sun" : "text-dim"}`}>{Math.round((w / responses.length) * 100)}%</span>
+                  <div className={`w-full rounded-t-sm transition-all ${on ? "bg-sun" : "bg-sage/30 group-hover:bg-sage/60"}`} style={{ height: `${(w / responses.length) * 50}px` }} />
                   <span className={`font-mono text-[10px] ${on ? "text-sun" : "text-dim"}`}>${c}</span>
                 </button>
               );
@@ -491,7 +491,7 @@ export function PriceSlide(): ReactNode {
               <div className="flex justify-between py-1.5"><dt className="text-dim">revenue</dt><dd className="tabular-nums text-muted">{money(revenue)}</dd></div>
               <div className="flex justify-between py-1.5"><dt className="text-dim">variable costs</dt><dd className="tabular-nums text-muted">−{money(variable)}</dd></div>
               <div className="flex justify-between py-1.5"><dt className="text-dim">fixed costs</dt><dd className="tabular-nums text-muted">−{money(fixed)}</dd></div>
-              <div className="flex justify-between py-1.5"><dt className="text-dim">respondents who'd pay this</dt><dd className="tabular-nums text-muted">{willing} / 10</dd></div>
+              <div className="flex justify-between py-1.5"><dt className="text-dim">respondents who'd pay this</dt><dd className="tabular-nums text-muted">{willing} / {responses.length}</dd></div>
             </dl>
           </div>
         </Panel>

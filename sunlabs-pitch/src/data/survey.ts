@@ -1,4 +1,4 @@
-// Raw responses from "SUNLABS Solar Gear Survey (Responses)", Google Forms, Dec 17 2026.
+// Raw responses from "SUNLABS Solar Gear Survey (Responses)", Google Forms, Dec 17–18 2026.
 export type SurveyResponse = {
   time: string;
   age: string;
@@ -22,6 +22,15 @@ export const responses: SurveyResponse[] = [
   { time: "2026-12-17 19:52", age: "Under 18", days: "6–15", first: "Lumon", carry: 3, maxPrice: "$250–349", buyWhere: "SUNLABS website", hearAbout: "YouTube reviews", trust: "professional certificates?" },
   { time: "2026-12-17 19:55", age: "55+", days: "15+", first: "Corea", carry: 5, maxPrice: "$450+", buyWhere: "Amazon", hearAbout: "Instagram or TikTok", trust: "I don't know." },
   { time: "2026-12-17 20:00", age: "Under 18", days: "0", first: "Flora", carry: 2, maxPrice: "$250–349", buyWhere: "SUNLABS website", hearAbout: "Store displays", trust: "" },
+  { time: "2026-12-18 09:42", age: "40–54", days: "15+", first: "Flora", carry: 4, maxPrice: "$250–349", buyWhere: "Canadian Tire / Home Depot", hearAbout: "Friends or family", trust: "Good reviews, people talking about it, if its in well known stores and has people purchasing it" },
+  { time: "2026-12-18 09:53", age: "Under 18", days: "1–5", first: "Corea", carry: 3, maxPrice: "$250–349", buyWhere: "SUNLABS website", hearAbout: "Instagram or TikTok", trust: "yyes" },
+  { time: "2026-12-18 09:55", age: "Under 18", days: "0", first: "Flora", carry: 3, maxPrice: "Under $250", buyWhere: "Outdoor store", hearAbout: "Store displays", trust: "that it is good quality and it is a good product that stands out from the others" },
+  { time: "2026-12-18 09:55", age: "Under 18", days: "0", first: "Lumon", carry: 4, maxPrice: "$250–349", buyWhere: "Canadian Tire / Home Depot", hearAbout: "Friends or family", trust: "Affordability and warranty" },
+  { time: "2026-12-18 09:56", age: "Under 18", days: "1–5", first: "Corea", carry: 2, maxPrice: "Under $250", buyWhere: "Outdoor store", hearAbout: "Store displays", trust: "if it has better quality at a better price" },
+  { time: "2026-12-18 09:59", age: "Under 18", days: "1–5", first: "Flora", carry: 4, maxPrice: "Under $250", buyWhere: "Amazon", hearAbout: "Instagram or TikTok", trust: "giftcard" },
+  { time: "2026-12-18 10:10", age: "40–54", days: "1–5", first: "Lumon", carry: 3, maxPrice: "Under $250", buyWhere: "Kickstarter", hearAbout: "YouTube reviews", trust: "Social media, heard from friends" },
+  { time: "2026-12-18 12:12", age: "40–54", days: "6–15", first: "Corea", carry: 5, maxPrice: "Under $250", buyWhere: "SUNLABS website", hearAbout: "Friends or family", trust: "- product comparison, testimonials from customers who have used, gift or discount with purchase, product demonstration" },
+  { time: "2026-12-18 12:46", age: "55+", days: "6–15", first: "Lumon", carry: 5, maxPrice: "$250–349", buyWhere: "Canadian Tire / Home Depot", hearAbout: "YouTube reviews", trust: "Reviews, where it is manufactured, how sustainable the materials are." },
 ];
 
 export type QuestionKey = "age" | "days" | "first" | "carry" | "maxPrice" | "buyWhere" | "hearAbout";
@@ -41,7 +50,7 @@ export const questions: Question[] = [
     tag: "P1",
     label: "Which SUNLABS product would you buy first?",
     options: ["Lumon", "Flora", "Corea", "None"],
-    headline: "7 of 10 chose a SUNLABS product; Flora led with 3",
+    headline: "16 of 19 chose a SUNLABS product; Flora led with 6",
     takeaway: "Some interest in the lineup, but no clear Lumon-first preference. We lead with Lumon and Flora because both designs are complete; Corea stays in development until we test demand.",
   },
   {
@@ -49,39 +58,39 @@ export const questions: Question[] = [
     tag: "P1",
     label: "How easy is Lumon (35 × 35 × 50 cm) to carry from car to campsite? (1–5)",
     options: ["1", "2", "3", "4", "5"],
-    headline: "Only 2 of 10 rated Lumon's portability 4 or 5 out of 5",
-    takeaway: "Size is a concern, and 5 of 6 interviewees also preferred a smaller, lighter product. Before the first production run we test a smaller Lumon with adult campers and publish its weight and battery capacity.",
+    headline: "Only 7 of 19 rated Lumon's portability 4 or 5 out of 5",
+    takeaway: "8 more gave a neutral 3, so size is a concern, and 5 of 6 interviewees also preferred a smaller, lighter product. Before the first production run we test a smaller Lumon with adult campers and publish its weight and battery capacity.",
   },
   {
     key: "maxPrice",
     tag: "P2",
     label: "What is the most you would pay for Lumon (CAD)?",
     options: ["Under $250", "$250–349", "$350–449", "$450+"],
-    headline: "A 50/50 split: 5 of 10 cap out under $250, 5 of 10 would pay $250+",
-    takeaway: "$300 sits at the top of what many buyers expect. Fix: the first 100 Kickstarter backers pay $249, just under the $250 point half the survey chose, and we check production and shipping costs before launch.",
+    headline: "10 of 19 cap out under $250; 9 of 19 would pay $250+",
+    takeaway: "$300 sits at the top of what many buyers expect. Fix: the first 100 Kickstarter backers pay $249, just under the $250 point 10 of 19 respondents chose, and we check production and shipping costs before launch.",
   },
   {
     key: "buyWhere",
     tag: "P3",
     label: "Where would you most likely buy a product like Lumon?",
     options: ["Amazon", "Canadian Tire / Home Depot", "SUNLABS website", "Outdoor store", "Kickstarter"],
-    headline: "8 of 10 would buy through a retailer, not direct",
-    takeaway: "Amazon (4), Canadian Tire / Home Depot (3) and an outdoor store (1). Kickstarter got no first choices, so we validate crowdfunding separately and add selective distribution through Amazon and retailers.",
+    headline: "14 of 19 would buy through a retailer, not direct",
+    takeaway: "Canadian Tire / Home Depot (6), Amazon (5) and an outdoor store (3). Kickstarter got only 1 first choice, so we validate crowdfunding separately and add selective distribution through Amazon and retailers.",
   },
   {
     key: "hearAbout",
     tag: "P4",
     label: "Where do you usually hear about new outdoor gear?",
     options: ["YouTube reviews", "Instagram or TikTok", "Store displays", "Friends or family"],
-    headline: "7 of 10 discover gear through YouTube or short-form video",
-    takeaway: "YouTube reviews (4) and Instagram/TikTok (3) lead, so we expand from Instagram/TikTok to YouTube and send test units to honest reviewers.",
+    headline: "11 of 19 discover gear through YouTube or short-form video",
+    takeaway: "YouTube reviews (6) and Instagram/TikTok (5) lead, so we expand from Instagram/TikTok to YouTube and send test units to honest reviewers.",
   },
   {
     key: "age",
     tag: "Profile",
     label: "What is your age?",
     options: ["Under 18", "18–24", "25–39", "40–54", "55+"],
-    headline: "6 of 10 respondents are under 18, outside the 21–50 target",
+    headline: "11 of 19 respondents are under 18, outside the 21–50 target",
     takeaway: "A sample flaw: the next round goes to a camping club and parents to reach the real target market.",
   },
   {
@@ -89,8 +98,8 @@ export const questions: Question[] = [
     tag: "Profile",
     label: "Days a year camping, hiking or at the beach?",
     options: ["0", "1–5", "6–15", "15+"],
-    headline: "6 of 10 spend 6+ days a year outdoors",
-    takeaway: "The respondents are active outdoor users, which is the behavioural segment SUNLABS targets.",
+    headline: "9 of 19 spend 6+ days a year outdoors",
+    takeaway: "About half the respondents are active outdoor users, which is the behavioural segment SUNLABS targets.",
   },
 ];
 

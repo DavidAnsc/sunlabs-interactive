@@ -4,7 +4,7 @@ import { Panel, SITE_URL, Segmented, Slider, Src, Tag, Title, Typewriter, money 
 
 const bootLines: string[] = [
   "> mount /sunlabs/pitch ............ ok",
-  "> load survey_responses.csv ....... n=10",
+  "> load survey_responses.csv ....... n=19",
   "> load interview_log.md ........... 6 people",
   "> competitors indexed ............. 2",
   "> 4p_strategy ..................... compiled",
