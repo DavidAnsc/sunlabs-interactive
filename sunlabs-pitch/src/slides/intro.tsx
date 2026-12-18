@@ -11,6 +11,21 @@ const bootLines: string[] = [
   "> status: ready for investors",
 ];
 
+function SiteLink({ label }: { label: string }): ReactNode {
+  return (
+    <a
+      href={SITE_URL}
+      target="_blank"
+      rel="noreferrer"
+      className="group inline-flex w-fit items-center gap-3 rounded-md bg-sun px-5 py-3 font-mono text-sm font-medium text-ink-950 transition-colors hover:bg-cream"
+    >
+      <span>{label}</span>
+      <span className="text-xs opacity-70">{SITE_URL.replace("https://", "")}</span>
+      <span className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+    </a>
+  );
+}
+
 export function TitleSlide(): ReactNode {
   const [lines, setLines] = useState<number>(0);
   useEffect(function (): () => void {
@@ -34,6 +49,7 @@ export function TitleSlide(): ReactNode {
         <p className="max-w-lg font-mono text-sm leading-relaxed text-muted">
           <Typewriter text="Solar-powered outdoor gear: Lumon, a portable solar generator, and Flora, a solar umbrella. Backed by a survey and six interviews." />
         </p>
+        <SiteLink label="visit our website" />
         <div className="flex flex-wrap gap-2">
           <Tag tone="sun">→ / space to advance</Tag>
           <Tag>G grid</Tag>
@@ -184,6 +200,7 @@ export function LineupSlide(): ReactNode {
           })}
         </div>
         <p className="max-w-md leading-relaxed text-muted">{p.desc}</p>
+        <SiteLink label="see the products live" />
       </div>
       <div className="flex flex-col justify-center gap-4">
         <Panel label={`spec_sheet/${p.name.toLowerCase()}.json`} className="overflow-hidden">
