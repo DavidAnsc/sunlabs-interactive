@@ -43,7 +43,6 @@ export default function App(): ReactNode {
   const [index, setIndex] = useState<number>(readHash);
   const [grid, setGrid] = useState<boolean>(false);
   const [notes, setNotes] = useState<boolean>(false);
-  const [elapsed, setElapsed] = useState<number>(0);
 
   const go = useCallback(function (to: number): void {
     setIndex(Math.max(0, Math.min(slides.length - 1, to)));
@@ -57,11 +56,6 @@ export default function App(): ReactNode {
     function onHash(): void { setIndex(readHash()); }
     window.addEventListener("hashchange", onHash);
     return function (): void { window.removeEventListener("hashchange", onHash); };
-  }, []);
-
-  useEffect(function (): () => void {
-    const id: number = window.setInterval(function (): void { setElapsed(function (v: number): number { return v + 1; }); }, 1000);
-    return function (): void { window.clearInterval(id); };
   }, []);
 
   useEffect(function (): () => void {
@@ -100,7 +94,6 @@ export default function App(): ReactNode {
   const s: SlideDef = slides[index];
   const View: () => ReactNode = s.View;
   const progress: number = ((index + 1) / slides.length) * 100;
-  const clock: string = `${pad(Math.floor(elapsed / 60))}:${pad(elapsed % 60)}`;
 
   return (
     <div
@@ -118,40 +111,33 @@ export default function App(): ReactNode {
       }}
     >
       <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(#1e272155_1px,transparent_1px),linear-gradient(90deg,#1e272155_1px,transparent_1px)] bg-[size:48px_48px]" />
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,#c8cb6b0d,transparent_60%)]" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-24 animate-scan bg-gradient-to-b from-transparent via-sun/[0.025] to-transparent" />
 
-      <header className="relative z-10 flex items-center justify-between border-b border-line px-6 py-3 font-mono text-xs">
+      <header className="relative z-10 flex items-center justify-between px-6 py-4 font-mono text-xs">
         <button onClick={function (): void { go(0); }} className="flex items-center gap-2 text-fg">
           <svg viewBox="0 0 40 28" className="h-4 w-6 text-sun" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
             <path d="M2 24h36M12 24a8 8 0 0 1 16 0M20 4v5M8 10l3 3M32 10l-3 3" />
           </svg>
           <span className="font-display font-semibold tracking-[0.2em]">SUNLABS</span>
-          <span className="text-dim">/ pitch</span>
         </button>
         <div className="hidden items-center gap-2 text-muted md:flex">
           <span className="text-dim">{s.section}</span>
           <span className="text-dim">›</span>
           <span className="text-fg">{s.title.toLowerCase()}</span>
         </div>
-        <div className="flex items-center gap-4 text-muted">
-          <span className="flex items-center gap-1.5">
-            <span className="size-1.5 animate-pulse rounded-full bg-sun" />
-            <span className="tabular-nums">{clock}</span>
-          </span>
-          <button onClick={function (): void { setNotes(!notes); }} className={notes ? "text-sun" : "hover:text-fg"}>notes</button>
-          <button onClick={function (): void { setGrid(true); }} className="hover:text-fg">grid</button>
-          <span className="tabular-nums text-fg">{pad(index + 1)}<span className="text-dim">/{pad(slides.length)}</span></span>
+        <div className="flex items-center gap-4 text-dim">
+          <button onClick={function (): void { setNotes(!notes); }} className={notes ? "text-sun" : "transition-colors hover:text-fg"}>notes</button>
+          <button onClick={function (): void { setGrid(true); }} className="transition-colors hover:text-fg">grid</button>
+          <span className="tabular-nums text-muted">{pad(index + 1)}<span className="text-dim">/{pad(slides.length)}</span></span>
         </div>
       </header>
 
       <div className="relative z-10 flex min-h-0 flex-1">
-        <nav className="hidden w-12 flex-col items-center justify-center gap-1.5 border-r border-line lg:flex">
+        <nav className="hidden w-12 flex-col items-center justify-center gap-1.5 lg:flex">
           {slides.map(function (x: SlideDef, i: number): ReactNode {
             const on: boolean = i === index;
             return (
               <button key={x.title} onClick={function (): void { go(i); }} className="group relative flex h-4 w-full items-center justify-center">
-                <span className={`h-px transition-all ${on ? "w-6 bg-sun" : i < index ? "w-3 bg-muted" : "w-3 bg-dim group-hover:w-5 group-hover:bg-fg"}`} />
+                <span className={`h-px transition-all ${on ? "w-4 bg-sun" : "w-2 bg-dim group-hover:w-4 group-hover:bg-fg"}`} />
                 <span className="pointer-events-none absolute left-11 z-20 whitespace-nowrap rounded border border-line bg-ink-800 px-2 py-1 font-mono text-[11px] text-fg opacity-0 transition-opacity group-hover:opacity-100">
                   {pad(i + 1)} {x.title}
                 </span>
@@ -163,7 +149,7 @@ export default function App(): ReactNode {
         <main className="relative min-h-0 flex-1 overflow-y-auto">
           <div
             key={index}
-            className="animate-rise mx-auto grid min-h-full max-w-7xl px-6 py-8 md:px-12 md:py-10"
+            className="mx-auto grid min-h-full max-w-7xl px-6 py-8 md:px-12 md:py-10"
           >
             <View />
           </div>
@@ -171,28 +157,26 @@ export default function App(): ReactNode {
       </div>
 
       {notes && (
-        <div className="animate-rise relative z-10 border-t border-line bg-ink-900/95 px-6 py-3 font-mono text-xs leading-relaxed text-muted backdrop-blur">
+        <div className="relative z-10 border-t border-line bg-ink-900/95 px-6 py-3 font-mono text-xs leading-relaxed text-muted backdrop-blur">
           <span className="text-sun">speaker notes › </span>{s.notes}
         </div>
       )}
 
-      <footer className="relative z-10 flex items-center gap-4 border-t border-line px-6 py-2.5 font-mono text-xs">
+      <footer className="relative z-10 flex items-center gap-6 px-6 py-4 font-mono text-xs">
         <button
           onClick={function (): void { go(index - 1); }}
           disabled={index === 0}
-          className="rounded border border-line px-2.5 py-1 text-muted transition-colors hover:border-dim hover:text-fg disabled:opacity-30"
+          className="text-dim transition-colors hover:text-fg disabled:opacity-0"
         >
           ← prev
         </button>
         <div className="relative h-px flex-1 bg-line">
           <div className="absolute inset-y-0 left-0 bg-sun transition-all duration-500" style={{ width: `${progress}%` }} />
-          <div className="absolute -top-[3px] size-[7px] rounded-full bg-sun transition-all duration-500" style={{ left: `calc(${progress}% - 3px)` }} />
         </div>
-        <span className="hidden text-dim sm:inline">{index < slides.length - 1 ? `next: ${slides[index + 1].title.toLowerCase()}` : "end of deck"}</span>
         <button
           onClick={function (): void { go(index + 1); }}
           disabled={index === slides.length - 1}
-          className="rounded border border-sun-dim px-2.5 py-1 text-sun transition-colors hover:bg-sun hover:text-ink-950 disabled:opacity-30"
+          className="text-sun transition-colors hover:text-cream disabled:opacity-0"
         >
           next →
         </button>
@@ -212,8 +196,7 @@ export default function App(): ReactNode {
                   <button
                     key={x.title}
                     onClick={function (e: MouseEvent<HTMLButtonElement>): void { e.stopPropagation(); go(i); setGrid(false); }}
-                    style={{ animationDelay: `${i * 25}ms` }}
-                    className={`animate-rise flex aspect-video flex-col justify-between rounded-md border p-3 text-left transition-colors ${on ? "border-sun bg-ink-800" : "border-line bg-ink-900 hover:border-dim"}`}
+                    className={`flex aspect-video flex-col justify-between rounded-md border p-3 text-left transition-colors ${on ? "border-sun bg-ink-800" : "border-line bg-ink-900 hover:border-dim"}`}
                   >
                     <span className="flex justify-between font-mono text-[11px]">
                       <span className={on ? "text-sun" : "text-dim"}>{pad(i + 1)}</span>

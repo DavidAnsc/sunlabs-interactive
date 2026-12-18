@@ -69,15 +69,18 @@ export function Segmented(props: {
   onChange: (v: string) => void;
 }): ReactNode {
   return (
-    <div className="inline-flex rounded-md border border-line bg-ink-950 p-0.5 font-mono text-xs">
+    <div role="radiogroup" className="inline-flex rounded-md border border-line bg-ink-950 p-0.5 font-mono text-xs">
       {props.options.map(function (o: string): ReactNode {
         const active: boolean = o === props.value;
         return (
           <button
             key={o}
+            role="radio"
+            aria-checked={active}
             onClick={function (): void { props.onChange(o); }}
-            className={`rounded px-2.5 py-1 transition-colors ${active ? "bg-ink-700 text-sun" : "text-muted hover:text-fg"}`}
+            className={`flex items-center gap-1.5 rounded px-2.5 py-1 transition-colors ${active ? "bg-ink-700 text-sun ring-1 ring-sun-dim" : "text-muted hover:bg-ink-800 hover:text-fg"}`}
           >
+            <span className={`size-1.5 rounded-full transition-colors ${active ? "bg-sun" : "bg-dim"}`} />
             {o}
           </button>
         );
@@ -168,11 +171,15 @@ export function Slider(props: {
   format: (v: number) => string;
   onChange: (v: number) => void;
 }): ReactNode {
+  const pct: number = props.max === props.min ? 0 : ((props.value - props.min) / (props.max - props.min)) * 100;
   return (
-    <label className="flex flex-col gap-1.5 font-mono text-xs">
-      <span className="flex justify-between text-muted">
-        <span>{props.label}</span>
-        <span className="tabular-nums text-sun">{props.format(props.value)}</span>
+    <label className="group flex flex-col gap-2 font-mono text-xs">
+      <span className="flex items-center justify-between text-muted">
+        <span className="flex items-center gap-1.5">
+          <span className="text-dim transition-colors group-hover:text-sun">⇆</span>
+          {props.label}
+        </span>
+        <span className="rounded-sm border border-sun-dim bg-ink-950 px-1.5 py-0.5 tabular-nums text-sun">{props.format(props.value)}</span>
       </span>
       <input
         type="range"
@@ -181,9 +188,26 @@ export function Slider(props: {
         step={props.step ?? 1}
         value={props.value}
         onChange={function (e: ChangeEvent<HTMLInputElement>): void { props.onChange(Number(e.target.value)); }}
-        className="h-1 w-full cursor-pointer appearance-none rounded bg-line accent-sun"
+        style={{ background: `linear-gradient(to right, var(--color-sun) ${pct}%, var(--color-line) ${pct}%)` }}
+        className="h-1.5 w-full cursor-grab appearance-none rounded-full outline-none active:cursor-grabbing [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-ink-950 [&::-moz-range-thumb]:bg-sun [&::-moz-range-thumb]:ring-4 [&::-moz-range-thumb]:ring-sun/20 [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-ink-950 [&::-webkit-slider-thumb]:bg-sun [&::-webkit-slider-thumb]:ring-4 [&::-webkit-slider-thumb]:ring-sun/20 [&::-webkit-slider-thumb]:transition-shadow hover:[&::-webkit-slider-thumb]:ring-sun/35 focus-visible:[&::-moz-range-thumb]:ring-sun/50 focus-visible:[&::-webkit-slider-thumb]:ring-sun/50"
       />
+      <span className="flex justify-between text-[10px] text-dim">
+        <span>{props.format(props.min)}</span>
+        <span>{props.format(props.max)}</span>
+      </span>
     </label>
+  );
+}
+
+export function Hint(props: { children: ReactNode; className?: string }): ReactNode {
+  return (
+    <span className={`flex items-center gap-2 font-mono text-[11px] text-dim ${props.className ?? ""}`}>
+      <span className="relative flex size-1.5">
+        <span className="absolute inset-0 animate-ping rounded-full bg-sun/60" />
+        <span className="relative size-1.5 rounded-full bg-sun" />
+      </span>
+      {props.children}
+    </span>
   );
 }
 

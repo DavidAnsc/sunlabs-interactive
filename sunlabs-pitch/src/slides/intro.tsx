@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { Kicker, Panel, SITE_URL, Segmented, Slider, Src, Tag, Title, Typewriter, money } from "../ui";
+import { Hint, Kicker, Panel, SITE_URL, Segmented, Slider, Src, Tag, Title, Typewriter, money } from "../ui";
 
 const bootLines: string[] = [
   "> mount /sunlabs/pitch ............ ok",
@@ -46,7 +46,7 @@ export function TitleSlide(): ReactNode {
         <div className="flex min-h-64 flex-col gap-1.5 p-4">
           {bootLines.slice(0, lines).map(function (l: string, i: number): ReactNode {
             return (
-              <div key={l} className={`animate-rise ${i === bootLines.length - 1 ? "text-sun" : "text-muted"}`}>
+              <div key={l} className={`${i === bootLines.length - 1 ? "text-sun" : "text-muted"}`}>
                 {l}
               </div>
             );
@@ -89,7 +89,7 @@ export function ProblemSlide(): ReactNode {
               <div className="h-3 overflow-hidden rounded-sm bg-ink-800">
                 <div className={`h-full transition-all duration-500 ${phone < 25 ? "bg-rust" : "bg-sage"}`} style={{ width: `${phone}%` }} />
               </div>
-              {phone === 0 && <p className="animate-rise text-rust">! device offline. no maps, no camera, no calls.</p>}
+              {phone === 0 && <p className="text-rust">! device offline. no maps, no camera, no calls.</p>}
             </div>
           </div>
         </Panel>
@@ -188,7 +188,7 @@ export function LineupSlide(): ReactNode {
               <button
                 key={x.name}
                 onClick={function (): void { setActive(x.name); setPacked(false); }}
-                className={`flex items-center justify-between rounded-md border px-4 py-3 text-left transition-all ${on ? "border-sun-dim bg-ink-800" : "border-line hover:border-dim"}`}
+                className={`group flex items-center justify-between rounded-md border px-4 py-3 text-left transition-all ${on ? "border-sun-dim bg-ink-800" : "border-line hover:border-dim hover:bg-ink-800/50"}`}
               >
                 <span className="flex items-baseline gap-3">
                   <span className="font-mono text-xs text-dim">0{i + 1}</span>
@@ -199,6 +199,7 @@ export function LineupSlide(): ReactNode {
               </button>
             );
           })}
+          <Hint>pick a product to open its spec sheet</Hint>
         </div>
         <p className="max-w-md leading-relaxed text-muted">{p.desc}</p>
       </div>
@@ -211,7 +212,7 @@ export function LineupSlide(): ReactNode {
                   key={`${p.name}-${packed ? "p" : "o"}`}
                   src={packed ? p.packed : p.open}
                   alt={`${p.name} ${packed ? "packed" : "deployed"}`}
-                  className="animate-rise max-h-80 object-contain p-4 drop-shadow-[0_20px_30px_#000000aa]"
+                  className="max-h-80 object-contain p-4 drop-shadow-[0_20px_30px_#000000aa]"
                 />
               ) : (
                 <div className="flex flex-col items-center gap-2 font-mono text-xs text-dim">
@@ -369,6 +370,7 @@ export function CustomerSlide(): ReactNode {
       <div className="flex flex-col gap-4">
         <Kicker index="04">part 2 · customer profile</Kicker>
         <Title>Who buys SUNLABS?</Title>
+        <Hint>hover or click a segment</Hint>
       </div>
       <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
         {segments.map(function (x: Segment, k: number): ReactNode {
@@ -378,7 +380,7 @@ export function CustomerSlide(): ReactNode {
               key={x.name}
               onClick={function (): void { setI(k); }}
               onMouseEnter={function (): void { setI(k); }}
-              className={`flex flex-col gap-1 rounded-md border p-4 text-left transition-all ${on ? "border-sun-dim bg-ink-800" : "border-line hover:border-dim"}`}
+              className={`flex flex-col gap-1 rounded-md border p-4 text-left transition-all ${on ? "border-sun-dim bg-ink-800" : "border-line hover:border-dim hover:bg-ink-800/50"}`}
             >
               <span className="font-mono text-[11px] text-dim">seg.0{k + 1}</span>
               <span className={`font-display text-xl ${on ? "text-sun" : "text-fg"}`}>{x.name}</span>
@@ -386,7 +388,7 @@ export function CustomerSlide(): ReactNode {
           );
         })}
       </div>
-      <Panel key={s.name} label={`segment/${s.name.toLowerCase()}`} className="animate-rise">
+      <Panel key={s.name} label={`segment/${s.name.toLowerCase()}`} >
         <div className="grid grid-cols-1 gap-6 p-6 md:grid-cols-[1.2fr_1fr]">
           <div className="flex flex-col gap-2">
             <span className="font-mono text-xs text-dim">who</span>
@@ -458,6 +460,7 @@ export function CompetitionSlide(): ReactNode {
       <div className="flex flex-col gap-4">
         <Kicker index="05">part 2 · competitor scan</Kicker>
         <Title>Cleaner than gas.<br />A third of EcoFlow.</Title>
+        <Hint>hover a column to compare</Hint>
       </div>
       <Panel label="compare --direct --indirect" className="shrink-0 overflow-x-auto">
         <table className="w-full min-w-[720px] border-collapse">
@@ -469,7 +472,7 @@ export function CompetitionSlide(): ReactNode {
                   <th
                     key={c.name}
                     onMouseEnter={function (): void { setHover(i); }}
-                    className={`cursor-default border-l border-line px-4 py-3 text-left font-display text-lg font-medium transition-colors ${hover === i ? "bg-ink-800 text-sun" : "text-fg"}`}
+                    className={`cursor-crosshair border-l border-line px-4 py-3 text-left font-display text-lg font-medium transition-colors ${hover === i ? "bg-ink-800 text-sun" : "text-fg"}`}
                   >
                     {c.name}
                   </th>
@@ -487,7 +490,7 @@ export function CompetitionSlide(): ReactNode {
                       <td
                         key={c.name}
                         onMouseEnter={function (): void { setHover(i); }}
-                        className={`border-l border-line px-4 py-3 align-top text-muted transition-colors ${hover === i ? "bg-ink-800 text-fg" : ""}`}
+                        className={`cursor-crosshair border-l border-line px-4 py-3 align-top text-muted transition-colors ${hover === i ? "bg-ink-800 text-fg" : ""}`}
                       >
                         {r.render(c)}
                       </td>

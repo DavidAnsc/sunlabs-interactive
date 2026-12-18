@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
-import { BarChart, Cite, Kicker, Panel, SITE_URL, Segmented, Slider, Src, Tag, Title, money, useCountUp } from "../ui";
+import { BarChart, Cite, Hint, Kicker, Panel, SITE_URL, Segmented, Slider, Src, Tag, Title, money, useCountUp } from "../ui";
 import { ageFilters, filterByAge, priceCeiling, questions, responses, tally } from "../data/survey";
 import type { Question, SurveyResponse } from "../data/survey";
 import { interviewQuestions, interviewees } from "../data/interviews";
@@ -59,7 +59,7 @@ export function ResearchPlanSlide(): ReactNode {
       <div className="flex flex-col justify-center gap-4">
         <span className="font-mono text-xs text-dim">2 primary research methods</span>
         <Segmented options={methods.map(function (x: Method): string { return x.name; })} value={open} onChange={setOpen} />
-        <Panel key={m.name} label={`method/${m.name.toLowerCase()}.md`} className="animate-rise p-6">
+        <Panel key={m.name} label={`method/${m.name.toLowerCase()}.md`} className="p-6">
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <div className="flex flex-col gap-3">
               <span className="font-mono text-xs text-sage">pros</span>
@@ -117,7 +117,7 @@ export function InterviewsSlide(): ReactNode {
                 <button
                   key={x.name}
                   onClick={function (): void { setPerson(i); }}
-                  className={`flex items-center justify-between rounded px-3 py-2 text-left transition-colors ${on ? "bg-ink-700 text-fg" : "text-muted hover:text-fg"}`}
+                  className={`flex items-center justify-between rounded px-3 py-2 text-left transition-colors ${on ? "bg-ink-700 text-fg ring-1 ring-sun-dim" : "text-muted hover:bg-ink-800 hover:text-fg"}`}
                 >
                   <span className="flex flex-col">
                     <span>{x.name}</span>
@@ -129,7 +129,7 @@ export function InterviewsSlide(): ReactNode {
             })}
           </div>
         </Panel>
-        <Panel key={p.name} label={`transcript/${p.name.toLowerCase().replace(" ", "_")}.md`} className="animate-rise">
+        <Panel key={p.name} label={`transcript/${p.name.toLowerCase().replace(" ", "_")}.md`} >
           <div className="flex flex-col">
             {interviewQuestions.map(function (iq: InterviewQuestion, k: number): ReactNode {
               const dim: boolean = q !== -1 && q !== k;
@@ -137,7 +137,7 @@ export function InterviewsSlide(): ReactNode {
                 <button
                   key={iq.short}
                   onClick={function (): void { setQ(q === k ? -1 : k); }}
-                  className={`grid grid-cols-[3rem_8rem_1fr] gap-3 border-b border-line/60 px-4 py-2.5 text-left transition-opacity last:border-0 ${dim ? "opacity-30" : "opacity-100"}`}
+                  className={`grid grid-cols-[3rem_8rem_1fr] gap-3 border-b border-line/60 px-4 py-2.5 text-left transition-[opacity,background-color] last:border-0 hover:bg-ink-800/60 ${dim ? "opacity-30 hover:opacity-70" : "opacity-100"}`}
                 >
                   <span className="font-mono text-[11px] text-sun">{iq.tag}</span>
                   <span className="font-mono text-[11px] text-dim">{iq.short}</span>
@@ -148,10 +148,12 @@ export function InterviewsSlide(): ReactNode {
           </div>
         </Panel>
       </div>
-      <p className="font-mono text-[11px] text-dim">
-        {q === -1 ? "click a row to focus a question · " : `${interviewQuestions[q].text} · `}
-        <Src id="interviews" />
-      </p>
+      <Hint>
+        <span>
+          {q === -1 ? "pick an interviewee, then click a row to focus a question · " : `${interviewQuestions[q].text} · click again to clear · `}
+          <Src id="interviews" />
+        </span>
+      </Hint>
     </div>
   );
 }
@@ -166,7 +168,7 @@ export function FindingsSlide(): ReactNode {
     <div className="grid min-h-full grid-cols-1 gap-8 lg:grid-cols-[18rem_1fr]">
       <div className="flex flex-col justify-center gap-4">
         <Kicker index="08">part 5 · survey explorer</Kicker>
-        <span className="font-mono text-xs text-dim">select a question</span>
+        <Hint className="text-xs">select a question</Hint>
         <div className="flex flex-col gap-1">
           {questions.map(function (x: Question, i: number): ReactNode {
             const on: boolean = i === qi;
@@ -174,7 +176,7 @@ export function FindingsSlide(): ReactNode {
               <button
                 key={x.key}
                 onClick={function (): void { setQi(i); }}
-                className={`flex items-center gap-3 rounded px-3 py-2 text-left font-mono text-xs transition-colors ${on ? "bg-ink-800 text-fg" : "text-muted hover:text-fg"}`}
+                className={`flex items-center gap-3 rounded px-3 py-2 text-left font-mono text-xs transition-colors ${on ? "bg-ink-800 text-fg ring-1 ring-sun-dim" : "text-muted hover:bg-ink-800/60 hover:text-fg"}`}
               >
                 <span className={`w-12 ${on ? "text-sun" : "text-dim"}`}>{x.tag}</span>
                 <span className="truncate">{x.key}</span>
@@ -192,7 +194,7 @@ export function FindingsSlide(): ReactNode {
           <Tag tone="sun">{q.tag}</Tag>
           <Segmented options={ageFilters} value={age} onChange={setAge} />
         </div>
-        <h3 key={q.headline} className="animate-rise font-display text-3xl font-semibold leading-tight text-fg md:text-4xl">
+        <h3 key={q.headline} className="font-display text-3xl font-semibold leading-tight text-fg md:text-4xl">
           {age === "All" ? q.headline : `${q.label.split("?")[0]}? (${age})`}
         </h3>
         <Panel label={`chart: ${q.key} · n = ${list.length} responses`} className="p-6">
@@ -238,7 +240,7 @@ export function VoicesSlide(): ReactNode {
               <button
                 key={k}
                 onClick={function (): void { setFilter(k); }}
-                className={`rounded border px-2 py-1 font-mono text-xs ${filter === k ? "border-sun-dim text-sun" : "border-line text-muted hover:text-fg"}`}
+                className={`rounded border px-2 py-1 font-mono text-xs transition-colors ${filter === k ? "border-sun-dim bg-ink-800 text-sun" : "border-line text-muted hover:border-dim hover:bg-ink-800/60 hover:text-fg"}`}
               >
                 {k === "" ? "clear" : `grep "${k}"`}
               </button>
@@ -317,15 +319,15 @@ export function FlawsSlide(): ReactNode {
               <button
                 key={f.p}
                 onClick={function (): void { setOpen(on ? -1 : i); }}
-                className={`flex flex-col rounded-md border text-left transition-all ${on ? "border-sun-dim bg-ink-800" : "border-line hover:border-dim"}`}
+                className={`flex flex-col rounded-md border text-left transition-all ${on ? "border-sun-dim bg-ink-800" : "border-line hover:border-dim hover:bg-ink-800/50"}`}
               >
                 <div className="flex items-center gap-4 px-4 py-3">
                   <span className="w-20 shrink-0 font-mono text-xs text-sun">{f.p}</span>
                   <span className="flex-1 text-sm text-fg">{f.finding}</span>
-                  <span className="font-mono text-xs text-dim">{on ? "−" : "+"}</span>
+                  <span className={`flex size-5 items-center justify-center rounded-sm border font-mono text-xs transition-colors ${on ? "border-sun-dim text-sun" : "border-line text-muted"}`}>{on ? "−" : "+"}</span>
                 </div>
                 {on && (
-                  <div className="animate-rise grid grid-cols-1 gap-3 border-t border-line px-4 py-3 text-sm md:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-3 border-t border-line px-4 py-3 text-sm md:grid-cols-2">
                     <p className="text-muted"><span className="font-mono text-xs text-rust">support / flaw → </span>{f.verdict}</p>
                     <p className="text-muted"><span className="font-mono text-xs text-sage">fix → </span>{f.fix}</p>
                   </div>
@@ -408,9 +410,9 @@ export function FourPsSlide(): ReactNode {
               <button
                 key={x.p}
                 onClick={function (): void { setI(k); }}
-                className={`flex items-center justify-between border-b py-3 text-left transition-colors ${on ? "border-sun-dim" : "border-line"}`}
+                className={`group flex items-center justify-between border-b py-3 text-left transition-colors ${on ? "border-sun-dim" : "border-line hover:border-dim"}`}
               >
-                <span className={`font-display text-3xl ${on ? "text-sun" : "text-dim hover:text-muted"}`}>{x.p}</span>
+                <span className={`font-display text-3xl transition-colors ${on ? "text-sun" : "text-dim group-hover:text-fg"}`}>{x.p}</span>
                 <span className="font-mono text-xs text-dim">{on ? "●" : "○"}</span>
               </button>
             );
@@ -421,7 +423,7 @@ export function FourPsSlide(): ReactNode {
           </div>
         </div>
       </div>
-      <Panel key={e.p} label={`strategy/${e.p.toLowerCase()}`} className="animate-rise self-center p-6">
+      <Panel key={e.p} label={`strategy/${e.p.toLowerCase()}`} className="self-center p-6">
         <h3 className="mb-4 font-display text-3xl font-semibold text-fg">{e.headline}</h3>
         <dl className="flex flex-col">
           {e.points.map(function (pt: [string, ReactNode]): ReactNode {
@@ -480,14 +482,15 @@ export function PriceSlide(): ReactNode {
               const w: number = responses.filter(function (r: SurveyResponse): boolean { return priceCeiling[r.maxPrice] >= c; }).length;
               const on: boolean = Math.abs(c - price) < 25;
               return (
-                <button key={c} onClick={function (): void { setPrice(c); }} className="flex flex-1 flex-col items-center gap-1">
+                <button key={c} onClick={function (): void { setPrice(c); }} className="group flex flex-1 flex-col items-center gap-1">
                   <span className="font-mono text-[10px] text-muted">{w * 10}%</span>
-                  <div className={`w-full rounded-t-sm transition-all ${on ? "bg-sun" : "bg-sage/40 hover:bg-sage/70"}`} style={{ height: `${w * 7}px` }} />
+                  <div className={`w-full rounded-t-sm transition-all ${on ? "bg-sun" : "bg-sage/40 group-hover:bg-sage/70"}`} style={{ height: `${w * 7}px` }} />
                   <span className={`font-mono text-[10px] ${on ? "text-sun" : "text-dim"}`}>${c}</span>
                 </button>
               );
             })}
           </div>
+          <Hint className="mt-3">click a bar or drag the price slider</Hint>
           <p className="mt-2 font-mono text-[10px] text-dim">share of respondents whose top price range reaches x · n = 10 · $250–349 counted up to $349</p>
         </Panel>
       </div>
@@ -538,25 +541,25 @@ export function AidaSlide(): ReactNode {
           {aida.map(function (a: AidaStep, i: number): ReactNode {
             const on: boolean = i <= step;
             return (
-              <button key={a.label} onClick={function (): void { setStep(i); }} className="flex items-center gap-4 py-2 text-left">
-                <span className={`flex size-9 items-center justify-center rounded border font-mono text-sm transition-colors ${on ? "border-sun bg-sun text-ink-950" : "border-line text-dim"}`}>{a.k}</span>
-                <span className={`font-display text-xl ${on ? "text-fg" : "text-dim"}`}>{a.label}</span>
+              <button key={a.label} onClick={function (): void { setStep(i); }} className="group flex items-center gap-4 py-2 text-left">
+                <span className={`flex size-9 items-center justify-center rounded border font-mono text-sm transition-colors ${on ? "border-sun bg-sun text-ink-950" : "border-line text-dim group-hover:border-sun-dim group-hover:text-sun"}`}>{a.k}</span>
+                <span className={`font-display text-xl transition-colors ${on ? "text-fg" : "text-dim group-hover:text-muted"}`}>{a.label}</span>
               </button>
             );
           })}
         </div>
-        <span className="font-mono text-xs text-dim">click a step to build the ad</span>
+        <Hint className="text-xs">click a step to build the ad</Hint>
       </div>
       <div className="flex items-center justify-center">
         <div className="relative aspect-[9/16] w-72 overflow-hidden rounded-[2rem] border border-line bg-moss p-1.5 shadow-2xl shadow-black/60">
           <div className="relative flex h-full flex-col overflow-hidden rounded-[1.6rem] bg-[radial-gradient(circle_at_50%_25%,#2c362f,#101512_65%)]">
-            <img src={`${SITE_URL}/assets/lumon-open.png`} alt="Lumon" className="h-1/2 w-full object-contain px-6 pt-8 drop-shadow-[0_16px_24px_#000000aa]" />
-            <div className="flex flex-1 flex-col gap-3 p-5">
+            <img src={`${SITE_URL}/assets/lumon-open.png`} alt="Lumon" className="min-h-0 w-full flex-1 object-contain px-6 pt-8 drop-shadow-[0_16px_24px_#000000aa]" />
+            <div className="flex shrink-0 flex-col gap-3 p-5">
               {aida.slice(0, step + 1).map(function (a: AidaStep, i: number): ReactNode {
                 return (
                   <p
                     key={a.label}
-                    className={`animate-rise ${i === 0 ? "font-display text-2xl font-semibold text-fg" : i === 3 ? "mt-auto rounded-full bg-sun py-2 text-center font-display text-xs font-medium text-ink-950" : "text-sm text-muted"}`}
+                    className={`${i === 0 ? "font-display text-2xl font-semibold text-fg" : i === 3 ? "mt-auto rounded-full bg-sun py-2 text-center font-display text-xs font-medium text-ink-950" : "text-sm text-muted"}`}
                   >
                     {a.text}
                   </p>
