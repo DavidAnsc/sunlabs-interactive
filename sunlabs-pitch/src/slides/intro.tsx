@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
-import { Hint, Kicker, Panel, SITE_URL, Segmented, Slider, Src, Tag, Title, Typewriter, money } from "../ui";
+import { Panel, SITE_URL, Segmented, Slider, Src, Tag, Title, Typewriter, money } from "../ui";
 
 const bootLines: string[] = [
   "> mount /sunlabs/pitch ............ ok",
@@ -22,7 +22,6 @@ export function TitleSlide(): ReactNode {
   return (
     <div className="grid min-h-full grid-cols-1 items-center gap-10 lg:grid-cols-[1.2fr_1fr]">
       <div className="flex flex-col gap-8">
-        <Kicker index="00">investor briefing · BEP2OI market research</Kicker>
         <div className="flex items-center gap-4">
           <svg viewBox="0 0 40 28" className="h-10 w-14 text-sun" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
             <path d="M2 24h36M12 24a8 8 0 0 1 16 0M20 4v5M8 10l3 3M32 10l-3 3" />
@@ -62,11 +61,9 @@ export function ProblemSlide(): ReactNode {
   const [source, setSource] = useState<string>("Gas generator");
   const phone: number = Math.max(0, 100 - day * 38);
   const isGas: boolean = source === "Gas generator";
-  const level: number = isGas ? 17 : 0;
   return (
     <div className="grid min-h-full grid-cols-1 gap-10 lg:grid-cols-2">
       <div className="flex flex-col justify-center gap-6">
-        <Kicker index="01">part 1 · the problem</Kicker>
         <Title>No outlet at<br />the campsite.</Title>
         <p className="max-w-md text-lg leading-relaxed text-muted">
           Getting electricity while camping, at the beach and in other outdoor places with no power outlets is hard. Many Ontario Parks campsites
@@ -77,46 +74,34 @@ export function ProblemSlide(): ReactNode {
         </p>
       </div>
       <div className="flex flex-col justify-center gap-4">
-        <Panel label="sim: weekend_trip.exe" className="p-5">
+        <Panel label="drag the slider" purpose="How fast does a phone die with nowhere to charge?" className="p-5">
           <div className="flex flex-col gap-5">
             <Slider label="days off-grid" value={day} min={0} max={3} format={function (v: number): string { return `day ${v}`; }} onChange={setDay} />
-            <div className="flex flex-col gap-2 font-mono text-xs">
-              <div className="flex justify-between text-muted">
-                <span>phone battery, no charging</span>
-                <span className={phone < 25 ? "text-rust" : "text-fg"}>{phone}%</span>
+            <div className="flex flex-col gap-2">
+              <div className="flex items-baseline justify-between">
+                <span className="font-mono text-xs text-muted">battery left</span>
+                <span className={`font-display text-4xl font-semibold tabular-nums ${phone < 25 ? "text-rust" : "text-fg"}`}>{phone}%</span>
               </div>
-              <div className="h-3 overflow-hidden rounded-sm bg-ink-800">
-                <div className={`h-full transition-all duration-500 ${phone < 25 ? "bg-rust" : "bg-sage"}`} style={{ width: `${phone}%` }} />
+              <div className="h-2 overflow-hidden rounded-full bg-ink-800">
+                <div className={`h-full rounded-full transition-all duration-500 ${phone < 25 ? "bg-rust" : "bg-sage"}`} style={{ width: `${phone}%` }} />
               </div>
-              {phone === 0 && <p className="text-rust">! device offline. no maps, no camera, no calls.</p>}
+              {phone === 0 && <p className="font-mono text-xs text-rust">Phone dead: no maps, no camera, no calls.</p>}
             </div>
           </div>
         </Panel>
-        <Panel label="sim: campsite_power" className="p-5">
+        <Panel label="switch the power source" purpose="Gas generator or Lumon at the same campsite?" className="p-5">
           <div className="flex flex-col gap-4">
             <Segmented options={["Gas generator", "Lumon"]} value={source} onChange={setSource} />
-            <div className="flex items-end gap-1">
-              {Array.from({ length: 24 }).map(function (_: unknown, i: number): ReactNode {
-                const on: boolean = i < level;
+            <dl className="flex flex-col divide-y divide-line font-mono text-xs">
+              {[["noise", isGas ? "loud engine" : "silent"], ["fumes", isGas ? "carbon monoxide" : "none"], ["fuel", isGas ? "carry gas" : "sunlight"]].map(function (r: string[]): ReactNode {
                 return (
-                  <div
-                    key={i}
-                    className={`w-full rounded-[1px] transition-all duration-300 ${on ? (i > 12 ? "bg-rust" : "bg-sun") : "bg-ink-700"}`}
-                    style={{ height: `${10 + i * 2.5}px`, transitionDelay: `${i * 15}ms` }}
-                  />
-                );
-              })}
-            </div>
-            <div className="grid grid-cols-3 gap-2 font-mono text-[11px]">
-              {[["noise", isGas ? "engine" : "silent"], ["fumes", isGas ? "carbon monoxide" : "none"], ["fuel", isGas ? "carry gas" : "sunlight"]].map(function (r: string[]): ReactNode {
-                return (
-                  <div key={r[0]} className="rounded border border-line p-2">
-                    <div className="text-dim">{r[0]}</div>
-                    <div className={isGas ? "text-rust" : "text-sage"}>{r[1]}</div>
+                  <div key={r[0]} className="flex justify-between py-2">
+                    <dt className="text-muted">{r[0]}</dt>
+                    <dd className={isGas ? "text-rust" : "text-sage"}>{r[1]}</dd>
                   </div>
                 );
               })}
-            </div>
+            </dl>
           </div>
         </Panel>
         <p className="font-mono text-[11px] text-dim">
@@ -178,7 +163,6 @@ export function LineupSlide(): ReactNode {
   return (
     <div className="grid min-h-full grid-cols-1 gap-10 lg:grid-cols-[1fr_1.15fr]">
       <div className="flex flex-col justify-center gap-6">
-        <Kicker index="02">part 1 · business concept</Kicker>
         <Title>Solar power<br />you can carry.</Title>
         <div className="flex flex-col gap-2">
           {products.map(function (x: Product, i: number): ReactNode {
@@ -198,7 +182,6 @@ export function LineupSlide(): ReactNode {
               </button>
             );
           })}
-          <Hint>pick a product to open its spec sheet</Hint>
         </div>
         <p className="max-w-md leading-relaxed text-muted">{p.desc}</p>
       </div>
@@ -267,7 +250,6 @@ export function FeasibilitySlide(): ReactNode {
   return (
     <div className="grid min-h-full grid-cols-1 gap-10 lg:grid-cols-2">
       <div className="flex flex-col justify-center gap-6">
-        <Kicker index="03">feasibility · launch plan</Kicker>
         <Title>Pre-orders fund<br />the first run.</Title>
         <p className="max-w-md leading-relaxed text-muted">
           A Kickstarter campaign lets SUNLABS raise funds completely online, without location limits. Kickstarter only collects pledges if a
@@ -286,29 +268,28 @@ export function FeasibilitySlide(): ReactNode {
         </ol>
       </div>
       <div className="flex flex-col justify-center">
-        <Panel label="calc: kickstarter_campaign" className="p-6">
+        <Panel label="drag the sliders" purpose="Does the campaign get funded, and what do we keep?" className="p-6">
           <div className="flex flex-col gap-6">
             <Slider label="backers" value={backers} min={20} max={300} step={5} format={function (v: number): string { return `${v}`; }} onChange={setBackers} />
             <Slider label="campaign goal" value={goal} min={10000} max={60000} step={1000} format={money} onChange={setGoal} />
-            <div className="grid grid-cols-2 gap-px overflow-hidden rounded border border-line bg-line font-mono text-xs">
-              <div className="bg-ink-900 p-3"><span className="text-dim">early-bird · $249</span><div className="text-lg text-fg">{early} / 100</div></div>
-              <div className="bg-ink-900 p-3"><span className="text-dim">regular · $300</span><div className="text-lg text-fg">{regular}</div></div>
-              <div className="bg-ink-900 p-3"><span className="text-dim">fees (5% + ~4% card)</span><div className="text-lg text-fg">−{money(fees)}</div></div>
-              <div className="bg-ink-900 p-3"><span className="text-dim">net to SUNLABS</span><div className={`text-lg ${funded ? "text-sun" : "text-dim"}`}>{funded ? money(net) : "$0"}</div></div>
-            </div>
-            <div className="flex flex-col gap-2">
-              <div className="flex items-end justify-between">
+            <div className="flex flex-col gap-2 border-t border-line pt-5">
+              <div className="flex items-baseline justify-between">
                 <span className="font-display text-5xl font-semibold tabular-nums text-fg">{money(pledged)}</span>
                 <span className={`font-mono text-sm ${funded ? "text-sun" : "text-muted"}`}>{pct}% of goal</span>
               </div>
-              <div className="h-2 overflow-hidden rounded-sm bg-ink-800">
-                <div className={`h-full transition-all duration-300 ${funded ? "bg-sun" : "bg-sage"}`} style={{ width: `${pct}%` }} />
+              <div className="h-2 overflow-hidden rounded-full bg-ink-800">
+                <div className={`h-full rounded-full transition-all duration-300 ${funded ? "bg-sun" : "bg-sage"}`} style={{ width: `${pct}%` }} />
               </div>
-              <p className="font-mono text-xs text-muted">
-                {funded ? "✓ funded: pledges are collected and production starts." : "✗ not funded: no pledges are collected, nobody is charged."}
+              <p className={`font-mono text-xs ${funded ? "text-sun" : "text-muted"}`}>
+                {funded ? "Funded: pledges are collected and production starts." : "Not funded: no pledges are collected, nobody is charged."}
               </p>
             </div>
-            <p className="font-mono text-[10px] text-dim">Kickstarter keeps a 5% platform fee plus roughly 3–5% for card processing <Src id="ksFees" />.</p>
+            <dl className="flex flex-col divide-y divide-line font-mono text-xs">
+              <div className="flex justify-between py-1.5"><dt className="text-dim">early-bird backers at $249</dt><dd className="tabular-nums text-muted">{early} / 100</dd></div>
+              <div className="flex justify-between py-1.5"><dt className="text-dim">regular backers at $300</dt><dd className="tabular-nums text-muted">{regular}</dd></div>
+              <div className="flex justify-between py-1.5"><dt className="text-dim">fees (5% + ~4% card) <Src id="ksFees" /></dt><dd className="tabular-nums text-muted">−{money(fees)}</dd></div>
+              <div className="flex justify-between py-1.5"><dt className="text-muted">net to SUNLABS</dt><dd className={`tabular-nums ${funded ? "text-sun" : "text-dim"}`}>{funded ? money(net) : "$0"}</dd></div>
+            </dl>
           </div>
         </Panel>
       </div>
@@ -367,9 +348,7 @@ export function CustomerSlide(): ReactNode {
   return (
     <div className="flex min-h-full flex-col justify-center gap-8">
       <div className="flex flex-col gap-4">
-        <Kicker index="04">part 2 · customer profile</Kicker>
         <Title>Who buys SUNLABS?</Title>
-        <Hint>hover or click a segment</Hint>
       </div>
       <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
         {segments.map(function (x: Segment, k: number): ReactNode {
@@ -455,23 +434,21 @@ export function CompetitionSlide(): ReactNode {
     },
   ];
   return (
-    <div className="flex min-h-full min-w-0 flex-col justify-center gap-8">
-      <div className="flex flex-col gap-4">
-        <Kicker index="05">part 2 · competitor scan</Kicker>
-        <Title>Cleaner than gas.<br />A third of EcoFlow.</Title>
-        <Hint>hover a column to compare</Hint>
+    <div className="flex min-h-full min-w-0 flex-col justify-center gap-8 md:[@media(max-height:920px)]:gap-4">
+      <div className="flex flex-col gap-4 md:[@media(max-height:920px)]:gap-3">
+        <Title className="md:[@media(max-height:920px)]:text-4xl!">Cleaner than gas.<br />A third of EcoFlow.</Title>
       </div>
       <Panel label="compare --direct --indirect" className="shrink-0 overflow-x-auto">
         <table className="w-full min-w-[720px] border-collapse">
           <thead>
             <tr>
-              <th className="w-32" />
+              <th className="w-32 md:[@media(max-height:920px)]:w-24" />
               {competitors.map(function (c: Competitor, i: number): ReactNode {
                 return (
                   <th
                     key={c.name}
                     onMouseEnter={function (): void { setHover(i); }}
-                    className={`cursor-crosshair border-l border-line px-4 py-3 text-left font-display text-lg font-medium transition-colors ${hover === i ? "bg-ink-800 text-sun" : "text-fg"}`}
+                    className={`cursor-crosshair border-l border-line px-4 py-3 text-left font-display text-lg font-medium md:[@media(max-height:920px)]:py-2 transition-colors ${hover === i ? "bg-ink-800 text-sun" : "text-fg"}`}
                   >
                     {c.name}
                   </th>
@@ -483,13 +460,13 @@ export function CompetitionSlide(): ReactNode {
             {rows.map(function (r: { label: string; render: (c: Competitor) => ReactNode }): ReactNode {
               return (
                 <tr key={r.label} className="border-t border-line">
-                  <td className="px-4 py-3 align-top font-mono text-xs text-dim">{r.label}</td>
+                  <td className="px-4 py-3 align-top font-mono text-xs text-dim md:[@media(max-height:920px)]:py-2">{r.label}</td>
                   {competitors.map(function (c: Competitor, i: number): ReactNode {
                     return (
                       <td
                         key={c.name}
                         onMouseEnter={function (): void { setHover(i); }}
-                        className={`cursor-crosshair border-l border-line px-4 py-3 align-top text-muted transition-colors ${hover === i ? "bg-ink-800 text-fg" : ""}`}
+                        className={`cursor-crosshair border-l border-line px-4 py-3 align-top text-muted transition-colors md:[@media(max-height:920px)]:py-2 md:[@media(max-height:920px)]:text-sm md:[@media(max-height:920px)]:leading-snug ${hover === i ? "bg-ink-800 text-fg" : ""}`}
                       >
                         {r.render(c)}
                       </td>
@@ -501,9 +478,9 @@ export function CompetitionSlide(): ReactNode {
           </tbody>
         </table>
       </Panel>
-      <div className="flex items-start gap-4 rounded-md border border-sun-dim bg-ink-900 p-5">
+      <div className="flex items-start gap-4 rounded-md border border-sun-dim bg-ink-900 p-5 md:[@media(max-height:920px)]:p-3">
         <span className="shrink-0 font-mono text-xs text-sun">why SUNLABS</span>
-        <p className="font-display text-xl text-fg">
+        <p className="font-display text-xl text-fg md:[@media(max-height:920px)]:text-lg">
           Lower prices than EcoFlow, no fumes or engine noise like a gas generator, and we plan to produce locally in our selling region.
         </p>
       </div>

@@ -6,26 +6,27 @@ import { AidaSlide, AskSlide, FindingsSlide, FlawsSlide, FourPsSlide, Interviews
 type SlideDef = {
   title: string;
   section: string;
+  crumb: string;
   View: () => ReactNode;
 };
 
 const slides: SlideDef[] = [
-  { title: "SUNLABS", section: "intro", View: TitleSlide },
-  { title: "The problem", section: "part 1", View: ProblemSlide },
-  { title: "Business concept", section: "part 1", View: LineupSlide },
-  { title: "Launch plan", section: "part 1", View: FeasibilitySlide },
-  { title: "Customers", section: "part 2", View: CustomerSlide },
-  { title: "Competitors", section: "part 2", View: CompetitionSlide },
-  { title: "Research plan", section: "part 3", View: ResearchPlanSlide },
-  { title: "Interviews", section: "part 4", View: InterviewsSlide },
-  { title: "Survey findings", section: "part 5", View: FindingsSlide },
-  { title: "Voice of customer", section: "part 5", View: VoicesSlide },
-  { title: "Findings & fixes", section: "part 5", View: FlawsSlide },
-  { title: "4 Ps", section: "part 5", View: FourPsSlide },
-  { title: "Price", section: "part 5", View: PriceSlide },
-  { title: "Sample ad", section: "part 5", View: AidaSlide },
-  { title: "The ask", section: "close", View: AskSlide },
-  { title: "Sources", section: "appendix", View: SourcesSlide },
+  { title: "SUNLABS", section: "intro", crumb: "investor briefing · BEP2OI market research", View: TitleSlide },
+  { title: "The problem", section: "part 1", crumb: "the problem", View: ProblemSlide },
+  { title: "Business concept", section: "part 1", crumb: "business concept", View: LineupSlide },
+  { title: "Launch plan", section: "part 1", crumb: "feasibility · launch plan", View: FeasibilitySlide },
+  { title: "Customers", section: "part 2", crumb: "customer profile", View: CustomerSlide },
+  { title: "Competitors", section: "part 2", crumb: "competitor scan", View: CompetitionSlide },
+  { title: "Research plan", section: "part 3", crumb: "research preparation", View: ResearchPlanSlide },
+  { title: "Interviews", section: "part 4", crumb: "interviews", View: InterviewsSlide },
+  { title: "Survey findings", section: "part 5", crumb: "survey explorer", View: FindingsSlide },
+  { title: "Voice of customer", section: "part 5", crumb: "voice of the customer", View: VoicesSlide },
+  { title: "Findings & fixes", section: "part 5", crumb: "does the data support it?", View: FlawsSlide },
+  { title: "4 Ps", section: "part 5", crumb: "marketing mix", View: FourPsSlide },
+  { title: "Price", section: "part 5", crumb: "price", View: PriceSlide },
+  { title: "Sample ad", section: "part 5", crumb: "promotion · sample ad", View: AidaSlide },
+  { title: "The ask", section: "close", crumb: "the ask", View: AskSlide },
+  { title: "Sources", section: "appendix", crumb: "sources", View: SourcesSlide },
 ];
 
 function readHash(): number {
@@ -115,10 +116,9 @@ export default function App(): ReactNode {
           </svg>
           <span className="font-display font-semibold tracking-[0.2em]">SUNLABS</span>
         </button>
-        <div className="hidden items-center gap-2 text-muted md:flex">
-          <span className="text-dim">{s.section}</span>
-          <span className="text-dim">›</span>
-          <span className="text-fg">{s.title.toLowerCase()}</span>
+        <div className="flex min-w-0 items-center gap-2 px-4 text-muted">
+          <span className="hidden shrink-0 text-dim sm:inline">{s.section} ›</span>
+          <span className="truncate text-fg">{s.crumb}</span>
         </div>
         <div className="flex items-center gap-4 text-dim">
           <button onClick={function (): void { setGrid(true); }} className="transition-colors hover:text-fg">grid</button>
@@ -127,24 +127,10 @@ export default function App(): ReactNode {
       </header>
 
       <div className="relative z-10 flex min-h-0 flex-1">
-        <nav className="hidden w-12 flex-col items-center justify-center gap-1.5 lg:flex">
-          {slides.map(function (x: SlideDef, i: number): ReactNode {
-            const on: boolean = i === index;
-            return (
-              <button key={x.title} onClick={function (): void { go(i); }} className="group relative flex h-4 w-full items-center justify-center">
-                <span className={`h-px transition-all ${on ? "w-4 bg-sun" : "w-2 bg-dim group-hover:w-4 group-hover:bg-fg"}`} />
-                <span className="pointer-events-none absolute left-11 z-20 whitespace-nowrap rounded border border-line bg-ink-800 px-2 py-1 font-mono text-[11px] text-fg opacity-0 transition-opacity group-hover:opacity-100">
-                  {pad(i + 1)} {x.title}
-                </span>
-              </button>
-            );
-          })}
-        </nav>
-
         <main className="relative min-h-0 flex-1 overflow-y-auto">
           <div
             key={index}
-            className="mx-auto grid min-h-full max-w-7xl px-6 py-8 md:px-12 md:py-10"
+            className="mx-auto grid min-h-full max-w-7xl px-6 py-8 md:px-12 md:py-10 md:[@media(max-height:920px)]:py-5"
           >
             <View />
           </div>

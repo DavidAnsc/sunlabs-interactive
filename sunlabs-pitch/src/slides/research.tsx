@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
-import { BarChart, Cite, Hint, Kicker, Panel, SITE_URL, Segmented, Slider, Src, Tag, Title, money, useCountUp } from "../ui";
+import { BarChart, Cite, Panel, SITE_URL, Segmented, Slider, Src, Tag, Title, money, useCountUp } from "../ui";
 import { ageFilters, filterByAge, priceCeiling, questions, responses, tally } from "../data/survey";
 import type { Question, SurveyResponse } from "../data/survey";
 import { interviewQuestions, interviewees } from "../data/interviews";
@@ -40,7 +40,6 @@ export function ResearchPlanSlide(): ReactNode {
   return (
     <div className="grid min-h-full grid-cols-1 gap-10 lg:grid-cols-2">
       <div className="flex flex-col justify-center gap-6">
-        <Kicker index="06">part 3 · research preparation</Kicker>
         <Title>Four questions.<br />One per P.</Title>
         <div className="flex flex-col gap-2">
           {objectives.map(function (o: Objective, i: number): ReactNode {
@@ -71,9 +70,6 @@ export function ResearchPlanSlide(): ReactNode {
             </div>
           </div>
         </Panel>
-        <p className="font-mono text-xs text-muted">
-          <span className="text-sun">→</span> Surveys give us the numbers; interviews give us the "why" behind them.
-        </p>
       </div>
     </div>
   );
@@ -94,7 +90,6 @@ export function InterviewsSlide(): ReactNode {
     <div className="flex min-h-full flex-col justify-center gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-4">
-          <Kicker index="07">part 4 · interviews</Kicker>
           <Title>Six conversations.</Title>
         </div>
         <div className="grid grid-cols-2 gap-2 md:grid-cols-4">
@@ -148,12 +143,9 @@ export function InterviewsSlide(): ReactNode {
           </div>
         </Panel>
       </div>
-      <Hint>
-        <span>
-          {q === -1 ? "pick an interviewee, then click a row to focus a question · " : `${interviewQuestions[q].text} · click again to clear · `}
-          <Src id="interviews" />
-        </span>
-      </Hint>
+      <span className="font-mono text-[11px] text-dim">
+        <Src id="interviews" />
+      </span>
     </div>
   );
 }
@@ -167,8 +159,6 @@ export function FindingsSlide(): ReactNode {
   return (
     <div className="grid min-h-full grid-cols-1 gap-8 lg:grid-cols-[18rem_1fr]">
       <div className="flex flex-col justify-center gap-4">
-        <Kicker index="08">part 5 · survey explorer</Kicker>
-        <Hint className="text-xs">select a question</Hint>
         <div className="flex flex-col gap-1">
           {questions.map(function (x: Question, i: number): ReactNode {
             const on: boolean = i === qi;
@@ -197,13 +187,8 @@ export function FindingsSlide(): ReactNode {
         <h3 key={q.headline} className="font-display text-3xl font-semibold leading-tight text-fg md:text-4xl">
           {age === "All" ? q.headline : `${q.label.split("?")[0]}? (${age})`}
         </h3>
-        <Panel label={`chart: ${q.key} · n = ${list.length} responses`} className="p-6">
-          <div className="mb-4 font-mono text-xs text-muted">{q.label}</div>
+        <Panel label={`share of ${list.length} responses`} purpose={q.label} className="p-6">
           <BarChart data={data} total={list.length} />
-          <div className="mt-4 flex justify-between border-t border-line pt-3 font-mono text-[11px] text-dim">
-            <span>x = responses</span>
-            <span>n = {list.length}</span>
-          </div>
         </Panel>
         <p className="max-w-2xl leading-relaxed text-muted">
           <span className="font-mono text-xs text-sun">analysis → </span>{q.takeaway}
@@ -229,7 +214,6 @@ export function VoicesSlide(): ReactNode {
   return (
     <div className="grid min-h-full grid-cols-1 gap-10 lg:grid-cols-[1fr_1.3fr]">
       <div className="flex flex-col justify-center gap-6">
-        <Kicker index="09">part 5 · voice of the customer</Kicker>
         <Title>Trust is earned<br />by reviews.</Title>
         <p className="max-w-md leading-relaxed text-muted">
           "What would make you trust a new brand like SUNLABS over a big brand like EcoFlow?" was the open-ended (qualitative) survey question. Search the answers.
@@ -310,7 +294,6 @@ export function FlawsSlide(): ReactNode {
   return (
     <div className="grid min-h-full grid-cols-1 gap-8 lg:grid-cols-[1.5fr_1fr]">
       <div className="flex flex-col justify-center gap-5">
-        <Kicker index="10">part 5 · does the data support it?</Kicker>
         <Title>Findings, flaws<br />and fixes.</Title>
         <div className="flex flex-col gap-1.5">
           {flaws.map(function (f: Flaw, i: number): ReactNode {
@@ -401,7 +384,6 @@ export function FourPsSlide(): ReactNode {
   return (
     <div className="grid min-h-full grid-cols-1 gap-10 lg:grid-cols-[1fr_1.5fr]">
       <div className="flex flex-col justify-center gap-6">
-        <Kicker index="11">part 5 · marketing mix</Kicker>
         <Title>The 4 Ps,<br />driven by data.</Title>
         <div className="flex flex-col gap-1">
           {fourPs.map(function (x: PEntry, k: number): ReactNode {
@@ -423,12 +405,12 @@ export function FourPsSlide(): ReactNode {
           </div>
         </div>
       </div>
-      <Panel key={e.p} label={`strategy/${e.p.toLowerCase()}`} className="self-center p-6">
-        <h3 className="mb-4 font-display text-3xl font-semibold text-fg">{e.headline}</h3>
+      <Panel key={e.p} label={`strategy/${e.p.toLowerCase()}`} className="self-center p-6 md:[@media(max-height:920px)]:p-5">
+        <h3 className="mb-4 font-display text-3xl font-semibold text-fg md:[@media(max-height:920px)]:mb-3 md:[@media(max-height:920px)]:text-2xl">{e.headline}</h3>
         <dl className="flex flex-col">
           {e.points.map(function (pt: [string, ReactNode]): ReactNode {
             return (
-              <div key={pt[0]} className="grid grid-cols-[7rem_1fr] gap-4 border-t border-line py-2.5">
+              <div key={pt[0]} className="grid grid-cols-[7rem_1fr] gap-4 border-t border-line py-2.5 md:[@media(max-height:920px)]:py-1.5">
                 <dt className="font-mono text-xs text-sage">{pt[0]}</dt>
                 <dd className="text-sm leading-relaxed text-fg">{pt[1]}</dd>
               </div>
@@ -455,65 +437,62 @@ export function PriceSlide(): ReactNode {
   const shownProfit: number = useCountUp(profit, 400);
   const curve: number[] = [199, 249, 299, 349, 399, 449, 499];
   return (
-    <div className="grid min-h-full grid-cols-1 gap-8 lg:grid-cols-2">
-      <div className="flex flex-col justify-center gap-5">
-        <Kicker index="12">part 5 · price</Kicker>
-        <Title>$300 CAD.<br />$249 to launch.</Title>
-        <p className="text-sm leading-relaxed text-muted">
+    <div className="grid min-h-full grid-cols-1 gap-8 lg:grid-cols-2 lg:[@media(max-height:920px)]:grid-cols-[1.3fr_1fr]">
+      <div className="flex flex-col justify-center gap-5 md:[@media(max-height:920px)]:gap-3">
+        <Title className="md:[@media(max-height:920px)]:text-4xl!">$300 CAD.<br />$249 to launch.</Title>
+        <p className="text-sm leading-relaxed text-muted md:[@media(max-height:920px)]:leading-normal">
           Lumon and Flora each sell for $300. EcoFlow's solar bundles start at $998 on sale <Src id="ecoflow" />, and Home Depot battery stations run
           $92 to $699 <Src id="hdGen" />. At $300, Lumon costs less than a third of EcoFlow's cheapest bundle. 5 of 6 interviewees picked the
           cheaper $300 option over a longer-lasting $500 one <Src id="interviews" />.
         </p>
         <div className="grid grid-cols-2 gap-2">
-          <div className="rounded-md border border-sun-dim bg-ink-900 p-4">
+          <div className="rounded-md border border-sun-dim bg-ink-900 p-4 md:[@media(max-height:920px)]:p-3">
             <span className="font-mono text-[11px] text-dim">short-term launch</span>
             <p className="font-display text-xl text-sun">Penetration pricing</p>
-            <p className="mt-1 text-xs leading-relaxed text-muted">First 100 Kickstarter backers pay $249, just under the $250 point half the survey chose. Goal: attract customers away from EcoFlow fast.</p>
+            <p className="mt-1 text-xs leading-relaxed text-muted md:[@media(max-height:920px)]:leading-normal">First 100 Kickstarter backers pay $249, just under the $250 point half the survey chose. Goal: attract customers away from EcoFlow fast.</p>
           </div>
-          <div className="rounded-md border border-line bg-ink-900 p-4">
+          <div className="rounded-md border border-line bg-ink-900 p-4 md:[@media(max-height:920px)]:p-3">
             <span className="font-mono text-[11px] text-dim">long-term</span>
             <p className="font-display text-xl text-fg">Value-based pricing</p>
-            <p className="mt-1 text-xs leading-relaxed text-muted">Regular $300, well below EcoFlow: low price is our advantage. Goals shift to covering costs and maximizing profit, reviewed yearly.</p>
+            <p className="mt-1 text-xs leading-relaxed text-muted md:[@media(max-height:920px)]:leading-normal">Regular $300, well below EcoFlow: low price is our advantage. Goals shift to covering costs and maximizing profit, reviewed yearly.</p>
           </div>
         </div>
-        <Panel label="willingness_to_pay(price) · survey" className="p-4">
-          <div className="flex h-28 items-end gap-2">
+        <Panel label="% of 10 respondents willing to pay · click a bar" purpose="Who still buys at each price?" className="p-4 md:[@media(max-height:920px)]:p-3">
+          <div className="flex h-28 items-end gap-2 md:[@media(max-height:920px)]:h-[88px]">
             {curve.map(function (c: number): ReactNode {
               const w: number = responses.filter(function (r: SurveyResponse): boolean { return priceCeiling[r.maxPrice] >= c; }).length;
               const on: boolean = Math.abs(c - price) < 25;
               return (
                 <button key={c} onClick={function (): void { setPrice(c); }} className="group flex flex-1 flex-col items-center gap-1">
-                  <span className="font-mono text-[10px] text-muted">{w * 10}%</span>
-                  <div className={`w-full rounded-t-sm transition-all ${on ? "bg-sun" : "bg-sage/40 group-hover:bg-sage/70"}`} style={{ height: `${w * 7}px` }} />
+                  <span className={`font-mono text-[10px] ${on ? "text-sun" : "text-dim"}`}>{w * 10}%</span>
+                  <div className={`w-full rounded-t-sm transition-all ${on ? "bg-sun" : "bg-sage/30 group-hover:bg-sage/60"}`} style={{ height: `${w * 5}px` }} />
                   <span className={`font-mono text-[10px] ${on ? "text-sun" : "text-dim"}`}>${c}</span>
                 </button>
               );
             })}
           </div>
-          <Hint className="mt-3">click a bar or drag the price slider</Hint>
-          <p className="mt-2 font-mono text-[10px] text-dim">share of respondents whose top price range reaches x · n = 10 · $250–349 counted up to $349</p>
+          <p className="mt-2 font-mono text-[10px] text-dim">$250–349 answers counted up to $349</p>
         </Panel>
       </div>
       <div className="flex flex-col justify-center">
-        <Panel label="calc: profit = revenue − (variable + fixed)" className="p-6">
-          <div className="flex flex-col gap-5">
+        <Panel label="profit = revenue − (variable + fixed costs)" purpose="Does this price cover our costs?" className="p-6 md:[@media(max-height:920px)]:p-5">
+          <div className="flex flex-col gap-5 md:[@media(max-height:920px)]:gap-4">
             <Slider label="price per unit" value={price} min={199} max={499} step={1} format={money} onChange={setPrice} />
             <Slider label="units sold" value={units} min={10} max={300} format={function (v: number): string { return `${v}`; }} onChange={setUnits} />
-            <Slider label="variable cost per unit (est.)" value={unitCost} min={100} max={280} step={5} format={money} onChange={setUnitCost} />
-            <Slider label="total fixed costs (est.)" value={fixed} min={0} max={10000} step={250} format={money} onChange={setFixed} />
-            <div className="grid grid-cols-2 gap-px overflow-hidden rounded border border-line bg-line font-mono text-xs">
-              <div className="bg-ink-900 p-3"><span className="text-dim">revenue</span><div className="text-lg text-fg">{money(revenue)}</div></div>
-              <div className="bg-ink-900 p-3"><span className="text-dim">variable costs</span><div className="text-lg text-fg">{money(variable)}</div></div>
-              <div className="bg-ink-900 p-3"><span className="text-dim">fixed costs</span><div className="text-lg text-fg">{money(fixed)}</div></div>
-              <div className="bg-ink-900 p-3"><span className="text-dim">respondents in range</span><div className="text-lg text-fg">{willing}/10</div></div>
-            </div>
-            <div className="flex items-end justify-between">
+            <Slider label="variable cost per unit" value={unitCost} min={100} max={280} step={5} format={money} onChange={setUnitCost} />
+            <Slider label="total fixed costs" value={fixed} min={0} max={10000} step={250} format={money} onChange={setFixed} />
+            <div className="flex items-baseline justify-between border-t border-line pt-5 md:[@media(max-height:920px)]:pt-4">
               <span className="font-mono text-xs text-muted">profit</span>
               <span className={`font-display text-5xl font-semibold tabular-nums ${profit >= 0 ? "text-sun" : "text-rust"}`}>
                 {profit < 0 ? "−" : ""}{money(Math.abs(shownProfit))}
               </span>
             </div>
-            <p className="font-mono text-[10px] text-dim">Cost inputs are placeholders until production and shipping costs are checked before launch.</p>
+            <dl className="flex flex-col divide-y divide-line font-mono text-xs">
+              <div className="flex justify-between py-1.5"><dt className="text-dim">revenue</dt><dd className="tabular-nums text-muted">{money(revenue)}</dd></div>
+              <div className="flex justify-between py-1.5"><dt className="text-dim">variable costs</dt><dd className="tabular-nums text-muted">−{money(variable)}</dd></div>
+              <div className="flex justify-between py-1.5"><dt className="text-dim">fixed costs</dt><dd className="tabular-nums text-muted">−{money(fixed)}</dd></div>
+              <div className="flex justify-between py-1.5"><dt className="text-dim">respondents who'd pay this</dt><dd className="tabular-nums text-muted">{willing} / 10</dd></div>
+            </dl>
           </div>
         </Panel>
       </div>
@@ -535,7 +514,6 @@ export function AidaSlide(): ReactNode {
   return (
     <div className="grid min-h-full grid-cols-1 gap-10 lg:grid-cols-2">
       <div className="flex flex-col justify-center gap-6">
-        <Kicker index="13">promotion · sample ad</Kicker>
         <Title>One ad,<br />built with AIDA.</Title>
         <div className="flex flex-col gap-1">
           {aida.map(function (a: AidaStep, i: number): ReactNode {
@@ -548,7 +526,6 @@ export function AidaSlide(): ReactNode {
             );
           })}
         </div>
-        <Hint className="text-xs">click a step to build the ad</Hint>
       </div>
       <div className="flex items-center justify-center">
         <div className="relative aspect-[9/16] w-72 overflow-hidden rounded-[2rem] border border-line bg-moss p-1.5 shadow-2xl shadow-black/60">
@@ -585,7 +562,6 @@ export function AskSlide(): ReactNode {
   return (
     <div className="grid min-h-full grid-cols-1 items-center gap-10 lg:grid-cols-2">
       <div className="flex flex-col gap-6">
-        <Kicker index="14">the ask</Kicker>
         <p className="font-mono text-sm text-muted">We're asking for</p>
         <div className="font-display text-7xl font-semibold tabular-nums tracking-tight text-sun 2xl:text-9xl">{money(amount)}</div>
         <p className="max-w-md text-lg leading-relaxed text-fg">
@@ -593,7 +569,7 @@ export function AskSlide(): ReactNode {
         </p>
         <p className="font-display text-2xl text-muted">The sunny side of power.</p>
       </div>
-      <Panel label="use_of_funds (proposed)" className="p-6">
+      <Panel purpose="Where the $15,000 goes" className="p-6">
         <div className="flex flex-col gap-4">
           {uses.map(function (u: [string, number]): ReactNode {
             return (
@@ -627,7 +603,6 @@ export function SourcesSlide(): ReactNode {
     <div className="flex min-h-full flex-col justify-center gap-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-4">
-          <Kicker index="15">sources · appendix</Kicker>
           <Title>References.</Title>
         </div>
         <Segmented options={["All", "Primary", "Secondary"]} value={kind} onChange={setKind} />

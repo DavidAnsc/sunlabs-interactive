@@ -31,7 +31,7 @@ npx tsc -b       # type-check only
 
 - Slide content comes from the student's Google Doc ("Marketing assignment"), the survey responses sheet and the product site https://sunlabs-psi.vercel.app. Don't invent stats; any number shown must trace back to `src/data/*` or a cited source.
 - Any headline count (e.g. "5 of 10") must match the raw data in `survey.ts` / `interviews.ts`. Recount after editing data.
-- Known placeholders not from the doc: the $15,000 ask and its split (`AskSlide`), and the cost inputs in `PriceSlide`.
+- Approved by the owner (not from the doc): the $15,000 ask and its split (`AskSlide`), and the cost inputs in `PriceSlide`.
 - Product images are hotlinked from `https://sunlabs-psi.vercel.app/assets/`.
 
 ## Style

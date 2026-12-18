@@ -26,15 +26,26 @@ export function Kicker(props: { index: string; children: ReactNode }): ReactNode
 
 export function Title(props: { children: ReactNode; className?: string }): ReactNode {
   return (
-    <h2 className={`font-display text-4xl font-semibold leading-[1.05] tracking-tight text-fg md:text-6xl ${props.className ?? ""}`}>
+    <h2 className={`font-display text-4xl font-semibold leading-[1.05] tracking-tight text-fg md:text-6xl md:[@media(max-height:920px)]:text-5xl ${props.className ?? ""}`}>
       {props.children}
     </h2>
   );
 }
 
-export function Panel(props: { children: ReactNode; className?: string; label?: string }): ReactNode {
+export function Panel(props: { children: ReactNode; className?: string; label?: string; purpose?: string }): ReactNode {
+  if (props.purpose !== undefined) {
+    return (
+      <div className={`relative rounded-md border border-line bg-ink-900 ${props.className ?? ""}`}>
+        <div className="mb-5 flex flex-col gap-1">
+          <h3 className="font-display text-lg font-medium leading-snug text-fg">{props.purpose}</h3>
+          {props.label !== undefined && <p className="font-mono text-[11px] text-dim">{props.label}</p>}
+        </div>
+        {props.children}
+      </div>
+    );
+  }
   return (
-    <div className={`relative rounded-md border border-line bg-ink-900/80 ${props.className ?? ""}`}>
+    <div className={`relative rounded-md border border-line bg-ink-900 ${props.className ?? ""}`}>
       {props.label !== undefined && (
         <div className="flex items-center justify-between border-b border-line px-3 py-1.5 font-mono text-[11px] text-dim">
           <span>{props.label}</span>
@@ -43,6 +54,11 @@ export function Panel(props: { children: ReactNode; className?: string; label?: 
             <span className="size-1.5 rounded-full bg-line" />
             <span className="size-1.5 rounded-full bg-line" />
           </span>
+        </div>
+      )}
+      {props.purpose !== undefined && (
+        <div className="border-b border-line px-3 py-1.5 font-mono text-[11px] text-muted">
+          <span className="text-sun">purpose → </span>{props.purpose}
         </div>
       )}
       {props.children}
@@ -102,16 +118,15 @@ export function BarChart(props: {
         const isTop: boolean = d.count === max && d.count > 0;
         return (
           <div key={d.option} className="group grid grid-cols-[9rem_1fr_4.5rem] items-center gap-3 font-mono text-xs">
-            <span className="leading-tight text-muted group-hover:text-fg">{d.option}</span>
-            <div className="relative h-6 overflow-hidden rounded-sm bg-ink-800">
+            <span className={`leading-tight ${isTop ? "text-fg" : "text-muted"}`}>{d.option}</span>
+            <div className="h-5 overflow-hidden rounded-sm bg-ink-800">
               <div
-                className={`h-full transition-[width] duration-700 ease-out ${isTop ? "bg-sun" : "bg-sage/60"}`}
+                className={`h-full rounded-sm transition-[width] duration-700 ease-out ${isTop ? "bg-sun" : "bg-sage/40"}`}
                 style={{ width: `${(d.count / max) * 100}%`, transitionDelay: `${i * 60}ms` }}
               />
-              <div className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(90deg,transparent_0,transparent_9px,#0b0f0d_9px,#0b0f0d_10px)] opacity-40" />
             </div>
-            <span className="text-right tabular-nums text-fg">
-              {d.count} <span className="text-dim">· {pct}%</span>
+            <span className={`text-right tabular-nums ${isTop ? "text-sun" : "text-muted"}`}>
+              {pct}% <span className="text-dim">({d.count})</span>
             </span>
           </div>
         );
@@ -173,13 +188,10 @@ export function Slider(props: {
 }): ReactNode {
   const pct: number = props.max === props.min ? 0 : ((props.value - props.min) / (props.max - props.min)) * 100;
   return (
-    <label className="group flex flex-col gap-2 font-mono text-xs">
-      <span className="flex items-center justify-between text-muted">
-        <span className="flex items-center gap-1.5">
-          <span className="text-dim transition-colors group-hover:text-sun">⇆</span>
-          {props.label}
-        </span>
-        <span className="rounded-sm border border-sun-dim bg-ink-950 px-1.5 py-0.5 tabular-nums text-sun">{props.format(props.value)}</span>
+    <label className="flex flex-col gap-2.5 font-mono text-xs">
+      <span className="flex items-baseline justify-between">
+        <span className="text-muted">{props.label}</span>
+        <span className="text-sm font-semibold tabular-nums text-fg">{props.format(props.value)}</span>
       </span>
       <input
         type="range"
@@ -189,12 +201,8 @@ export function Slider(props: {
         value={props.value}
         onChange={function (e: ChangeEvent<HTMLInputElement>): void { props.onChange(Number(e.target.value)); }}
         style={{ background: `linear-gradient(to right, var(--color-sun) ${pct}%, var(--color-line) ${pct}%)` }}
-        className="h-1.5 w-full cursor-grab appearance-none rounded-full outline-none active:cursor-grabbing [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-2 [&::-moz-range-thumb]:border-ink-950 [&::-moz-range-thumb]:bg-sun [&::-moz-range-thumb]:ring-4 [&::-moz-range-thumb]:ring-sun/20 [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-ink-950 [&::-webkit-slider-thumb]:bg-sun [&::-webkit-slider-thumb]:ring-4 [&::-webkit-slider-thumb]:ring-sun/20 [&::-webkit-slider-thumb]:transition-shadow hover:[&::-webkit-slider-thumb]:ring-sun/35 focus-visible:[&::-moz-range-thumb]:ring-sun/50 focus-visible:[&::-webkit-slider-thumb]:ring-sun/50"
+        className="h-1 w-full cursor-grab appearance-none rounded-full outline-none active:cursor-grabbing [&::-moz-range-thumb]:size-3.5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-sun [&::-webkit-slider-thumb]:size-3.5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-sun [&::-webkit-slider-thumb]:transition-shadow hover:[&::-webkit-slider-thumb]:ring-4 hover:[&::-webkit-slider-thumb]:ring-sun/20 focus-visible:[&::-moz-range-thumb]:ring-4 focus-visible:[&::-moz-range-thumb]:ring-sun/40 focus-visible:[&::-webkit-slider-thumb]:ring-4 focus-visible:[&::-webkit-slider-thumb]:ring-sun/40"
       />
-      <span className="flex justify-between text-[10px] text-dim">
-        <span>{props.format(props.min)}</span>
-        <span>{props.format(props.max)}</span>
-      </span>
     </label>
   );
 }
